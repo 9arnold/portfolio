@@ -13,7 +13,7 @@
 
 /* Editorial sports-tech direction */
 :root{--accent:#d6ff55;--warm:#f0a17c;--bg:#0b0f12;--panel:#11181c;--panel2:#172126;--line:rgba(225,239,231,.14)}
-body{cursor:none;background:radial-gradient(ellipse at 82% 18%,rgba(73,108,91,.13),transparent 28%),#0b0f12}a,button{cursor:none}
+body.cursor-ready{cursor:none;background:radial-gradient(ellipse at 82% 18%,rgba(73,108,91,.13),transparent 28%),#0b0f12}body.cursor-ready a,body.cursor-ready button{cursor:none}
 .brand{display:inline-flex;align-items:center;gap:9px}.brand-mark{width:28px;height:34px;color:#d6ff55}
 .site-header{background:rgba(9,13,15,.78);border-bottom-color:rgba(214,255,85,.16)}.nav-wrap{max-width:1320px}.nav-links{gap:clamp(12px,1.7vw,25px)}.nav-links a{font-size:.78rem}.nav-cta{border-radius:2px!important;border-color:rgba(214,255,85,.42)!important}
 .hero{min-height:760px;background:linear-gradient(110deg,#0b1012 5%,#111b1d 62%,#14201d 100%)}.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(214,255,85,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(214,255,85,.045) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(90deg,transparent,#000 55%,#000)}.hero:after{background:linear-gradient(90deg,rgba(9,13,15,.98) 0%,rgba(9,13,15,.84) 49%,rgba(9,13,15,.22) 100%)}.hero-video{width:52%;opacity:.2;filter:grayscale(.5) contrast(1.12)}.hero-content{max-width:760px;padding:130px 0 110px}.hero h1{font-size:clamp(3.8rem,9vw,8rem);line-height:.9;letter-spacing:-.085em}.eyebrow{font-size:.7rem;letter-spacing:.22em}.hero-copy{font-size:1.04rem;max-width:510px}
