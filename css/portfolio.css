@@ -232,3 +232,7 @@ p,.hero-copy,.section-intro,.feature-card p,.project-card p,.sport-copy p{font-s
  body{font-size:16px}
  .hero h1{font-size:clamp(3.7rem,13vw,5.8rem)}
 }
+
+/* Align the fixed top section menu to the left */
+.side-index{left:clamp(24px,5vw,76px);right:auto;justify-content:flex-start}
+@media(max-width:900px){.side-index{left:20px;right:20px;justify-content:flex-start}}
