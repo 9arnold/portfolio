@@ -1,50 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <title>Arnold</title>
-    <link rel="stylesheet" href="css/indexCss.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href='https://fonts.googleapis.com/css?family=Sofia' rel='stylesheet'>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <script type="text/javascript" src="js/jquery.js"></script>
-    <script type="text/javascript" src="js/cycle2.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101214">
+  <meta name="description" content="Arnold Joseph — Senior Software Engineer II, backend systems builder and national-level table tennis player.">
+  <title>Arnold Joseph | Engineer × Athlete</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="css/portfolio.css" rel="stylesheet">
 </head>
-
 <body>
-    <div id="videowrapper">
-        <div id="fullScreenDiv">
-            <video id="video" role="presentation" preload="auto" playsinline="" crossorigin="anonymous" loop="" muted="" autoplay="" class="blur">
-                <source src="video/1933502165.mp4" type="video/mp4"> </video>
-            <div id="videoMessage" class="styling">
-                <h1>Hey! I'm Arnold! Welcome to my Website.</h1>
-                <div class="Nav">
-                    <nav> <a href="index.html" class="Navi">Home</a> <a href="Experience.html" class="Navi">Experience</a> <a href="Achievements.html" class="Navi">Awards</a> <a href="Motivation.html" class="Navi">My Workout & Qoutes</a> <a href="CodingArticle.html" class="Navi">Coding Articles</a> <a href="https://stackoverflow.com/users/11620695/arnold-joseph?tab=answers" class="Navi">Coding Questions</a> </nav>
-                </div>
-            </div>
-        </div>
-        <div class="main">
-            <div class="animate"> <img src="images/ttbat.png" alt="Image not Found" class="ttbat" width="100px" height="200px"> <img src="images/ttball.png" alt="Image not found" class="ttball" width="60px" height="60px"> </div>
-            <p>I am currently working as Developer at Deloitte USI where I mainly focus on building microservices based on Spring Framework. I have done master's degree in Computer Science & Engineering-Information Security from NIT Surathkal. More specifically I work as a backend developer and have a good knowledge in JOLT library for Json Transformation as well as Spring Architecture, Kafka, and other technologies please feel to naviagte read & reach out to me <a href="/python/">Coding Help and Questions</a> session.
-                <br>Apart from this I am a National level Table Tennis player too and have great passion for the sport I am involved in. My passion is to build softwares and be equally competitive in sports and learn new things.</p>
-            <br>
-            <br>
-            <br>
-            <p>"Life is 10% what happens to you and 90% how you react to it". Everyone knows life is full of challenges but facing the challenges and coming over them is what makes you the best. I have faced alot of challenges in my life but never gave up on them, I have always tried to face them no matter how hard they are. I was interviewed by Gamatics for emerging star sports talent of Karnataka for their "Million hopes, Billion Dreams", being into academics & sports is not that much difficult if and only if you manage your time properly, this is link to <a href="https://gamatics.store/blogs/general/arnold-joseph">my interview</a> in which I have mentioned how I managed my time during master's degree. </p>
-            <aside class="social">
-                <ul class="socialul">
-                    <li><i>Contact Details:</i></li>
-                    <li><a href="https://www.linkedin.com/in/arnold-joseph-977576137/" class="fa fa-linkedin"> LinkedIn</a></li>
-                    <li><a href="https://www.facebook.com/9arnoldjoseph" class="fa fa-facebook">acebook</a></li>
-                    <li><a href="https://www.instagram.com/arnoldjoseph9/" class="fa fa-instagram"> Instagram</a></li>
-                    <li><a href="https://www.youtube.com/channel/UCTrJUp1dzCQigNmbFy-RnIw" class="fa fa-youtube"> Youtube</a></li>
-                </ul>
-            </aside>
-            <div class="animate"> <img src="images/ttbat.png" alt="Image not Found" class="ttbat" width="100px" height="200px"> <img src="images/ttball.png" alt="Image not found" class="ttball" width="60px" height="60px"> </div>
-            <footer><i>Arnold Joseph(C) All rights Reserved</i></footer>
-        </div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Arnold Joseph home">ARNOLD<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#engineering">Engineering</a><a href="#sport">Table tennis</a><a href="#highlights">Highlights</a><a href="Experience.html">Experience</a><a class="nav-cta" href="#contact">Let's connect ↗</a>
+      </nav>
     </div>
-</body>
+  </header>
 
+  <main>
+    <section class="hero">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="video/1933502165.mp4" type="video/mp4">
+      </video>
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Senior Software Engineer II · Engineer × Athlete</div>
+          <h1>Building systems.<br><em>Chasing</em> excellence.</h1>
+          <p class="hero-copy">I'm Arnold Joseph — a backend engineer who enjoys solving complex problems and a national-level table tennis player who believes in showing up, practicing, and getting better.</p>
+          <div class="hero-actions">
+            <a class="button" href="#engineering">Explore my work <span>↘</span></a>
+            <a class="button secondary" href="#sport">Beyond the keyboard</a>
+          </div>
+          <div class="hero-note"><strong>Java · Spring Boot · Distributed systems · Search</strong><br>And plenty of time at the table.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="kicker">A little about me</div><h2>Two disciplines.<br>One mindset.</h2></div><p class="section-intro">Curiosity drives my engineering. Discipline drives my sport. Both keep me learning, adapting, and pushing beyond what feels comfortable.</p></div>
+        <div class="intro-grid">
+          <article class="feature-card reveal"><h3>Thoughtful engineering, practical impact.</h3><p>I work on backend systems, microservices, search and recommendation experiences, and data transformation. I enjoy understanding a problem deeply, designing clean solutions, and making systems more reliable and useful.</p><a class="text-link" href="Experience.html">Explore experience & projects ↗</a></article>
+          <div class="stat-grid">
+            <div class="stat-card reveal"><span class="stat-number">6.5+</span><span class="stat-label">Years of software engineering experience</span></div>
+            <div class="stat-card reveal"><span class="stat-number">M.Tech</span><span class="stat-label">Computer Science & Engineering · NITK</span></div>
+            <div class="stat-card reveal"><span class="stat-number">National</span><span class="stat-label">Level table tennis player</span></div>
+            <div class="stat-card reveal"><span class="stat-number">Always</span><span class="stat-label">Learning, building and competing</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="engineering">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="kicker">01 / Engineering</div><h2>Making the complex<br>work beautifully.</h2></div><p class="section-intro">Backend engineering with an interest in architecture, performance, search and applied AI.</p></div>
+        <div class="split">
+          <article class="dark-panel reveal"><h3>What I work with</h3><p class="section-intro">Building and evolving services across data, integration and product experiences.</p><div class="tag-row"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Spring WebFlux</span><span class="tag">Microservices</span><span class="tag">Apache Kafka</span><span class="tag">Couchbase</span><span class="tag">DocumentDB</span><span class="tag">MySQL</span><span class="tag">Search & Recommendations</span><span class="tag">GenAI</span><span class="tag">AWS</span></div></article>
+          <article class="dark-panel reveal"><div class="kicker">Currently</div><h3>Senior Software Engineer II</h3><p>Marriott Tech Accelerator · Search & Backend Systems</p><p style="margin-top:14px">Focused on backend services, search and recommendation capabilities, data transformation, and GenAI-enabled experiences.</p><a class="text-link" href="Experience.html">Career, projects & education ↗</a></article>
+        </div>
+        <div class="project-grid" style="margin-top:16px">
+          <article class="project-card reveal"><div class="project-type">Backend systems</div><h3>Microservices & APIs</h3><p>Designing maintainable services and integrations with Java and Spring.</p><a class="text-link" href="Experience.html">View experience ↗</a></article>
+          <article class="project-card reveal"><div class="project-type">Search</div><h3>Search & recommendations</h3><p>Building experiences that help users discover the right hotel property and information.</p><a class="text-link" href="Experience.html">Explore projects ↗</a></article>
+          <article class="project-card reveal"><div class="project-type">Applied AI</div><h3>GenAI workflows</h3><p>Exploring LLM-powered document and image understanding and data transformation.</p><a class="text-link" href="CodingArticle.html">Read technical articles ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sport-section" id="sport">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="kicker">02 / The athlete</div><h2>Life beyond<br>the keyboard.</h2></div><p class="section-intro">Table tennis has taught me patience, focus, resilience and how to compete under pressure.</p></div>
+        <div class="sport-layout">
+          <div class="sport-copy reveal"><h3 style="font:600 1.7rem 'Space Grotesk';margin:0 0 12px">National-level table tennis player.</h3><p>From early-morning practice to representing teams at state, university and national-level competitions, the sport remains a big part of who I am.</p><p>I enjoy the tactical side of the game — reading the rally, adapting quickly and turning defense into an opportunity.</p><div class="hero-actions"><a class="button" href="Achievements.html">See achievements ↗</a><a class="button secondary" href="Motivation.html">Training & mindset</a></div></div>
+          <div class="reveal"><div class="sport-media"><video controls playsinline preload="none" poster="images/WorkWithTT.jpg"><source src="video/InShot_20211021_144304145.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><div class="sport-caption">A clip from the existing video collection in this portfolio repository. Press play to watch.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="highlights">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="kicker">03 / Highlights</div><h2>Milestones worth<br>remembering.</h2></div><p class="section-intro">A few chapters from the journey so far. The dedicated pages have the longer story, details and gallery.</p></div>
+        <div class="achievement-strip">
+          <div class="achievement reveal"><strong>State & university podium finishes</strong><span>Gold medals and podium finishes across table tennis competitions.</span></div>
+          <div class="achievement reveal"><strong>National-level participation</strong><span>Representing teams and competing at a higher level.</span></div>
+          <div class="achievement reveal"><strong>Engineering & academics</strong><span>M.Tech from NITK and recognition for professional contributions.</span></div>
+        </div>
+        <div class="hero-actions"><a class="button secondary" href="Achievements.html">Explore awards & gallery ↗</a><a class="button secondary" href="Experience.html">View full experience ↗</a></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="quote reveal"><span class="quote-mark">“</span> Life is 10% what happens to you and 90% how you react to it. <span class="quote-mark">”</span></div>
+        <p class="section-intro reveal" style="margin-top:18px">A reminder to stay curious, stay disciplined, and keep moving forward.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal"><div><div class="kicker">Have something interesting in mind?</div><h2 style="font:600 clamp(2rem,4vw,3.2rem)/1.05 'Space Grotesk';letter-spacing:-.05em;margin:12px 0">Let's connect.</h2><p>For engineering conversations, collaboration, table tennis, or simply exchanging ideas.</p></div><a class="button" href="mailto:arnoldjoseph9@gmail.com">Say hello ↗</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><span>© <span id="year">2026</span> Arnold Joseph. Built with curiosity & discipline.</span><div class="footer-links"><a href="https://www.linkedin.com/in/arnold-joseph-977576137/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/9arnold" target="_blank" rel="noopener">GitHub</a><a href="https://stackoverflow.com/users/11620695/arnold-joseph?tab=answers" target="_blank" rel="noopener">Stack Overflow</a><a href="https://www.instagram.com/arnoldjoseph9/" target="_blank" rel="noopener">Instagram</a></div></div></footer>
+  <script src="js/portfolio.js"></script>
+</body>
 </html>
