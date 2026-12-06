@@ -1,40 +1,38 @@
 (() => {
   const toggle = document.querySelector('.menu-toggle');
   const links = document.querySelector('.nav-links');
+  const close = document.querySelector('.menu-close');
+  const setMenu = open => {
+    if (!toggle || !links) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    links.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    toggle.querySelector('i').textContent = open ? '×' : '+';
+  };
   if (toggle && links) {
-    toggle.addEventListener('click', () => {
-      const expanded = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!expanded));
-      links.classList.toggle('open', !expanded);
-    });
-    links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      links.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    }));
+    toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+    if (close) close.addEventListener('click', () => setMenu(false));
+    links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenu(false); });
   }
 
-  const items = document.querySelectorAll('.reveal');
+  // A tiny rally follows the pointer. Clicking triggers a bat swing and a struck-ball arc.
+  const rally = document.querySelector('.rally-cursor');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const dot = document.querySelector('.cursor-dot');
-  const ring = document.querySelector('.cursor-ring');
-  if (finePointer && dot && ring && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.body.classList.add('cursor-ready');
-    let x = -100, y = -100, rx = -100, ry = -100;
+  if (rally && finePointer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.body.classList.add('rally-ready');
     window.addEventListener('pointermove', event => {
-      x = event.clientX; y = event.clientY;
-      dot.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)';
+      rally.style.transform = 'translate3d(' + event.clientX + 'px,' + event.clientY + 'px,0)';
     }, { passive: true });
-    const follow = () => {
-      rx += (x - rx) * .18; ry += (y - ry) * .18;
-      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)';
-      requestAnimationFrame(follow);
-    };
-    requestAnimationFrame(follow);
-    document.querySelectorAll('a,button,[data-cursor]').forEach(target => {
-      target.addEventListener('pointerenter', () => document.body.classList.add('cursor-hover'));
-      target.addEventListener('pointerleave', () => document.body.classList.remove('cursor-hover'));
+    window.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      rally.classList.remove('strike');
+      void rally.offsetWidth;
+      rally.classList.add('strike');
+      window.setTimeout(() => rally.classList.remove('strike'), 620);
     });
   }
+
   const progress = document.querySelector('.scroll-progress span');
   if (progress) {
     const updateProgress = () => {
@@ -44,6 +42,8 @@
     window.addEventListener('scroll', updateProgress, { passive: true });
     updateProgress();
   }
+
+  const items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
