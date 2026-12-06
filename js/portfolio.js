@@ -16,7 +16,7 @@
     document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenu(false); });
   }
 
-  // A tiny rally follows the pointer. Clicking triggers a bat swing and a struck-ball arc.
+  // A tiny table-tennis ball follows the pointer; clicks create a clean hit pulse and rally arc.
   const rally = document.querySelector('.rally-cursor');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (rally && finePointer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -26,7 +26,7 @@
     }, { passive: true });
     window.addEventListener('pointerdown', event => {
       if (event.button !== 0) return;
-      rally.classList.remove('strike');
+        rally.classList.remove('strike');
       void rally.offsetWidth;
       rally.classList.add('strike');
       window.setTimeout(() => rally.classList.remove('strike'), 620);
