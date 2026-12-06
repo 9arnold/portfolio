@@ -5,3 +5,23 @@
 
 /* Matching editorial detail-page system */
 body{background:radial-gradient(ellipse at 85% 5%,rgba(73,108,91,.12),transparent 28%),#0b0f12}.top{background:rgba(9,13,15,.88);border-color:rgba(214,255,85,.16)}.brand{display:flex;align-items:center;gap:9px}.brand:before{content:"";width:19px;height:25px;border:1px solid var(--accent);clip-path:polygon(24% 0,100% 15%,78% 75%,50% 100%,0 80%);display:inline-block}.nav a{font-size:.8rem;letter-spacing:.02em}.hero{background:linear-gradient(115deg,#0b1012,#14201d);border-bottom:1px solid var(--line)}.hero h1{font-size:clamp(3rem,7vw,5.8rem);letter-spacing:-.075em}.hero p{max-width:620px;line-height:1.85}.section h2{font-size:2rem;letter-spacing:-.05em}.grid{gap:0 30px}.card{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0}.card h3{font-size:1.35rem}.card p{line-height:1.8}.rowcard{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0;grid-template-columns:170px 1fr}.rowcard .when{letter-spacing:.05em}.pills{gap:9px}.pill{border-radius:2px;padding:8px 12px}.link{border-bottom:1px solid rgba(214,255,85,.35);padding-bottom:2px}@media(max-width:700px){.grid{gap:0}.rowcard{grid-template-columns:1fr;gap:7px}}
+
+/* Detail pages: match the warm editorial identity */
+:root{--bg:#f2eee5;--panel:#e8e2d7;--text:#172b3a;--muted:#68747b;--line:rgba(23,43,58,.17);--accent:#c94b32;--warm:#d49a63;--max:1080px}
+body{background:var(--bg);color:var(--text);font-family:Manrope,sans-serif}
+.top{background:rgba(242,238,229,.94);border-color:var(--line)}
+.brand{color:var(--text)}.brand:before{border-color:var(--accent)}
+.nav{gap:17px}.nav a{font:500 .7rem 'DM Mono',monospace;color:#68747b}
+.nav a:hover{color:var(--accent)}
+.hero{background:var(--bg);border-bottom:1px solid var(--line)}
+.hero h1{font:700 clamp(3rem,7vw,5.5rem)/.98 'Playfair Display',serif;color:var(--text)}
+.hero p{color:#68747b;line-height:1.9}
+.kicker{font:500 .68rem 'DM Mono',monospace;color:var(--accent)}
+.section h2{font:700 2rem 'Playfair Display',serif;color:var(--text)}
+.card,.rowcard{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0}
+.card h3,.rowcard h3{font:700 1.25rem 'Playfair Display',serif;color:var(--text)}
+.card p,.rowcard p{color:#68747b;line-height:1.85}
+.meta,.rowcard .when{color:var(--accent);font:500 .68rem 'DM Mono',monospace}
+.pill{border-radius:0;border-color:var(--line);color:#42535e;font:400 .68rem 'DM Mono',monospace}
+.link{color:var(--accent);font:500 .72rem 'DM Mono',monospace}
+.footer{border-color:var(--line);color:#68747b}
