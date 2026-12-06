@@ -122,3 +122,34 @@ body.rally-ready .rally-cursor{opacity:1}
 @media(max-width:850px){.hero{min-height:760px}.hero-court{right:-5%;opacity:.16;width:48vw}.sport-layout{gap:35px}}
 @media(max-width:700px){.nav-wrap{padding:22px 24px}.hero{min-height:760px}.hero-content{padding:120px 0 80px}.hero h1{font-size:clamp(3.6rem,15vw,6rem)}.hero-video{width:70%;right:-10%;opacity:.12}.hero-court{display:none}.section{padding:82px 0}.section-head{display:block}.section-intro{margin-top:20px}.intro-grid,.split,.sport-layout{grid-template-columns:1fr;gap:32px}.project-grid{grid-template-columns:1fr}.project-card,.project-card:first-child{padding:25px 0;border-right:0;border-bottom:1px solid var(--line);min-height:0}.project-card:last-child{border-bottom:0}.stat-card{min-height:110px}.sport-media,.sport-media video{min-height:260px}.achievement-strip{grid-template-columns:1fr 1fr}#photo-gallery img{height:310px!important}.rally-cursor{display:none}}
 @media(prefers-reduced-motion:reduce){.court-ball,.rally-cursor{animation:none!important}}
+
+/* Refinement from visual review: compact masthead, calm side index, clearer sport footage */
+.site-header{position:absolute;top:0;left:0;right:0;z-index:30;background:transparent!important;border:0!important;backdrop-filter:none!important}
+.nav-wrap{max-width:none;padding:22px clamp(22px,5vw,76px);min-height:76px}
+.brand{font-size:.9rem;letter-spacing:.18em}
+.menu-toggle{display:flex;align-items:center;gap:12px;padding:8px 0;border:0;border-bottom:1px solid rgba(23,43,58,.45);background:transparent;color:#172b3a;font:500 .66rem 'DM Mono',monospace;letter-spacing:.17em}
+.menu-toggle i{font-size:1.2rem;color:#c94b32}
+.nav-links{position:fixed;z-index:100;top:0;right:0;bottom:0;left:auto;width:min(350px,88vw);height:100dvh;padding:34px 38px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0;background:#172b3a;color:#f2eee5;transform:translateX(105%);visibility:hidden;box-shadow:-24px 0 70px rgba(23,43,58,.18);transition:transform .48s cubic-bezier(.77,0,.18,1),visibility .48s}
+.nav-links.open{transform:translateX(0);visibility:visible}
+.nav-links a{display:flex;align-items:baseline;gap:17px;padding:11px 0;border-bottom:1px solid rgba(242,238,229,.13);font:600 clamp(1.15rem,2.5vw,1.55rem) 'Playfair Display',serif;color:#f2eee5}
+.nav-links a small{font:400 .6rem 'DM Mono',monospace;color:#d49a63}
+.menu-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;color:#d49a63;font:500 .62rem 'DM Mono',monospace;letter-spacing:.14em}
+.menu-close{border:0;background:none;color:#f2eee5;font-size:1.8rem;cursor:pointer}
+body.menu-open:after{content:"";position:fixed;inset:0;z-index:90;background:rgba(12,24,33,.35);backdrop-filter:blur(3px)}
+.hero{min-height:900px;padding-top:70px}
+.hero-video{right:0;top:0;width:64%;height:100%;object-fit:cover;object-position:center 42%;opacity:.82;filter:none;mix-blend-mode:normal}
+.hero:before{inset:0 0 0 38%;background:linear-gradient(90deg,rgba(242,238,229,.98) 0%,rgba(242,238,229,.65) 24%,rgba(242,238,229,.12) 70%),repeating-linear-gradient(0deg,transparent 0 67px,rgba(23,43,58,.045) 68px 69px),repeating-linear-gradient(90deg,transparent 0 67px,rgba(23,43,58,.045) 68px 69px);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f2eee5 0%,rgba(242,238,229,.97) 30%,rgba(242,238,229,.55) 53%,rgba(242,238,229,.06) 100%);pointer-events:none}
+.hero-content{z-index:2;max-width:780px;padding:140px 0 105px}
+.hero h1{font-size:clamp(4rem,8.8vw,8.2rem)}
+.hero-copy{color:#344a57}
+.hero-note{color:#52616a}
+.hero-note strong{color:#172b3a}
+.rally-cursor{position:fixed;z-index:110;left:0;top:0;width:1px;height:1px;pointer-events:none;opacity:0}
+body.rally-ready .rally-cursor{opacity:1}
+.rally-ball{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff5dc 0 10%,#e96a42 32%,#a92e21 100%);box-shadow:0 2px 7px rgba(23,43,58,.28);transition:width .12s,height .12s}
+.rally-cursor.strike .rally-ball{animation:ballRally .55s cubic-bezier(.15,.7,.2,1)}
+.rally-cursor.strike:after{content:"";position:absolute;left:-18px;top:-18px;width:36px;height:36px;border:1px solid rgba(201,75,50,.75);border-radius:50%;animation:hitPulse .42s ease-out forwards}
+@keyframes ballRally{0%{transform:translate(0,0) scale(1)}25%{transform:translate(8px,-17px) scale(1.12)}100%{transform:translate(75px,-48px) scale(.65);opacity:.15}}
+@keyframes hitPulse{0%{transform:scale(.35);opacity:1}100%{transform:scale(1.8);opacity:0}}
+@media(max-width:700px){.nav-wrap{padding:18px 22px}.hero{min-height:780px;padding-top:65px}.hero-video{width:100%;opacity:.34}.hero:before{inset:0;background:linear-gradient(90deg,rgba(242,238,229,.94),rgba(242,238,229,.58))}.hero:after{background:linear-gradient(180deg,rgba(242,238,229,.08),rgba(242,238,229,.92) 76%)}.hero-content{padding:110px 0 80px}.rally-cursor{display:none}}
