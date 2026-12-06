@@ -283,3 +283,28 @@ p,.hero-copy,.section-intro,.feature-card p,.project-card p,.sport-copy p{font-s
  .side-index a span{font-size:.9rem}
  .hero{padding-top:0}
 }
+
+/* Reference header lock: logo on first row, section names below, pinned during scroll */
+.site-header{position:sticky!important;top:0!important;z-index:120!important}
+.site-header .nav-wrap{
+ display:flex!important;flex-direction:column!important;
+ align-items:flex-start!important;justify-content:flex-start!important;
+ gap:42px!important;padding:26px 0 18px!important;
+}
+.site-header .brand{align-self:flex-start!important}
+.site-header .side-index{
+ position:static!important;display:flex!important;
+ flex-direction:row!important;align-items:center!important;
+ justify-content:flex-start!important;gap:clamp(28px,4vw,48px)!important;
+ width:100%;margin:0!important;padding:0!important;
+}
+.site-header .side-index a span{
+ display:block!important;max-width:none!important;overflow:visible!important;
+ font:700 clamp(1rem,1.25vw,1.18rem) 'Manrope',sans-serif!important;
+ white-space:nowrap!important;letter-spacing:-.02em!important;
+}
+@media(max-width:700px){
+ .site-header .nav-wrap{gap:20px!important;padding:18px 0 14px!important}
+ .site-header .side-index{gap:22px!important;overflow-x:auto!important;scrollbar-width:none}
+ .site-header .side-index a span{font-size:.9rem!important}
+}
