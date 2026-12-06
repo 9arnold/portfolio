@@ -66,3 +66,15 @@ body{font-size:18px;line-height:1.8;font-family:Manrope,sans-serif}
  .card h3,.rowcard h3{font-size:1.3rem}
  .card p,.rowcard p{font-size:1rem}
 }
+
+/* Keep the existing detail-page masthead visible while scrolling */
+.top{
+ position:sticky;
+ top:0;
+ z-index:100;
+ width:100%;
+ background:rgba(242,238,229,.96);
+ border-bottom:1px solid var(--line);
+ -webkit-backdrop-filter:blur(14px);
+ backdrop-filter:blur(14px);
+}
