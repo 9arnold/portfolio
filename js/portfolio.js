@@ -19,7 +19,7 @@
     viewer.classList.remove('open');
     viewer.setAttribute('aria-hidden','true');
     document.body.classList.remove('viewer-open');
-    if (viewerImage) viewerImage.src = '';
+    if (viewerImage) { viewerImage.src = ''; viewerImage.classList.remove('zoomed'); }
   };
   galleryLinks.forEach((link,index) => link.addEventListener('click',event => {
     event.preventDefault();
@@ -33,7 +33,7 @@
     viewer.querySelector('.image-viewer-prev').addEventListener('click',event=>{event.stopPropagation();if(wheelNavigate)wheelNavigate(activeImage-1);else showImage(activeImage-1);});
     viewer.querySelector('.image-viewer-next').addEventListener('click',event=>{event.stopPropagation();if(wheelNavigate)wheelNavigate(activeImage+1);else showImage(activeImage+1);});
     viewer.addEventListener('click',event=>{if(event.target===viewer)closeViewer();});
-    viewerImage.addEventListener('click',event=>event.stopPropagation());
+    viewerImage.addEventListener('click',event=>{event.stopPropagation();viewerImage.classList.toggle('zoomed');});
     document.addEventListener('keydown',event=>{
       if(!viewer.classList.contains('open'))return;
       if(event.key==='Escape')closeViewer();
