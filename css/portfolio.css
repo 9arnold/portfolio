@@ -328,3 +328,41 @@ body.viewer-open{overflow:hidden}
  .wheel-overline{font-size:.43rem}
  .wheel-center-orbit{width:9px;height:9px}
 }
+
+
+/* Athlete section: remove embedded video and give the story a strong editorial
+   companion panel instead. */
+.sport-layout{grid-template-columns:1.05fr .95fr;gap:clamp(45px,8vw,120px)}
+.sport-highlight-card{position:relative;min-height:480px;padding:clamp(30px,5vw,62px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:radial-gradient(circle at 82% 18%,rgba(230,161,139,.19),transparent 32%),linear-gradient(145deg,#29495b,#0d1e2a 72%);border:1px solid rgba(242,238,229,.22);box-shadow:0 30px 75px rgba(0,0,0,.25)}
+.sport-highlight-card:before,.sport-highlight-card:after{content:"";position:absolute;border:1px solid rgba(242,238,229,.12);border-radius:50%;pointer-events:none}
+.sport-highlight-card:before{width:370px;height:370px;right:-145px;top:-155px}
+.sport-highlight-card:after{width:290px;height:290px;right:-105px;top:-115px;border-style:dashed}
+.sport-highlight-kicker,.sport-highlight-signature{font:500 .62rem 'DM Mono',monospace;letter-spacing:.17em;color:#e6a18b}
+.sport-highlight-number{font:700 clamp(6rem,11vw,9.5rem)/.9 'Playfair Display',serif;color:#f2eee5;letter-spacing:-.08em;margin:30px 0 12px}
+.sport-highlight-number span{color:#e6a18b}
+.sport-highlight-card>strong{font:600 clamp(1.5rem,3vw,2.3rem)/1.08 'Playfair Display',serif;color:#f2eee5}
+.sport-highlight-rule{width:100%;height:1px;background:rgba(242,238,229,.2);margin:30px 0 20px}
+.sport-highlight-detail{display:flex;align-items:center;gap:11px;color:#c2c8c7;font:500 .7rem 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+.highlight-dot{width:8px;height:8px;border-radius:50%;background:#e6a18b;box-shadow:0 0 0 6px rgba(230,161,139,.13)}
+.sport-highlight-quote{max-width:370px;margin:34px 0 28px;color:#d6dedd;font:italic 1.2rem/1.55 'Playfair Display',serif}
+@media(max-width:900px){.sport-layout{grid-template-columns:1fr}.sport-highlight-card{min-height:360px}}
+@media(max-width:560px){.sport-highlight-card{min-height:330px;padding:28px}.sport-highlight-number{font-size:6rem}}
+
+/* Gallery cards: two clean orbits with enough breathing room to read each image. */
+.photo-wheel{width:min(86vw,820px);height:min(86vw,820px)}
+.wheel-photo{width:clamp(72px,9vw,108px);height:clamp(96px,12vw,144px);margin-left:calc(clamp(72px,9vw,108px)/-2);margin-top:calc(clamp(96px,12vw,144px)/-2);border-width:3px;border-radius:7px}
+.wheel-photo:nth-child(even){width:clamp(58px,7vw,82px);height:clamp(78px,10vw,110px);margin-left:calc(clamp(58px,7vw,82px)/-2);margin-top:calc(clamp(78px,10vw,110px)/-2)}
+.wheel-photo:nth-child(3n){border-color:#e6a18b}
+.wheel-photo:nth-child(even):after{font-size:.44rem;left:4px;top:4px;padding:2px 4px}
+.photo-wheel-center{width:32%;height:32%}
+.image-viewer{flex-direction:column;gap:12px}
+.image-viewer img{max-width:min(86vw,1200px);max-height:78vh}
+.image-viewer-title{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);max-width:80vw;color:#f2eee5;font:600 1rem 'Playfair Display',serif;text-align:center}
+.image-viewer-count{bottom:18px}
+@media(max-width:700px){
+ .photo-wheel{width:min(96vw,600px);height:min(96vw,600px)}
+ .wheel-photo{width:clamp(58px,14vw,82px);height:clamp(78px,19vw,110px);margin-left:calc(clamp(58px,14vw,82px)/-2);margin-top:calc(clamp(78px,19vw,110px)/-2)}
+ .wheel-photo:nth-child(even){width:clamp(48px,11vw,66px);height:clamp(64px,15vw,88px);margin-left:calc(clamp(48px,11vw,66px)/-2);margin-top:calc(clamp(64px,15vw,88px)/-2)}
+ .photo-wheel-center{width:34%;height:34%}
+ .image-viewer-title{bottom:52px;font-size:.9rem}
+}
