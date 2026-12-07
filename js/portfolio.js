@@ -77,10 +77,7 @@
     const total = photos.length, step = 360/total;
     const titleNode = document.getElementById('wheel-active-title');
     const categoryNode = document.getElementById('wheel-active-category');
-    let rotation = 0, dragStart = null, pauseUntil = 0;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const norm = value => ((value % total) + total) % total;
-    const getActive = () => norm(Math.round(-rotation/step));
     const showWheelImage = index => {
       if(!viewer || !viewerImage)return;
       const i=norm(index), photo=photos[i];
@@ -100,7 +97,7 @@
       button.appendChild(image);
       wheelTrack.appendChild(button);
     });
-    // Delegate clicks from the track so clicks on the image itself always open the same-page viewer.
+    // Fixed, layered composition: no autoplay, dragging, scroll rotation or rotate controls.
     wheelTrack.addEventListener('click',event=>{
       const button=event.target.closest('.wheel-photo');
       if(!button || !wheelTrack.contains(button))return;
@@ -117,41 +114,10 @@
         button.style.setProperty('--orbit',radius+'px');
       });
     };
-    const render=()=>{
-      wheelTrack.style.transform='rotate('+rotation+'deg)';
-      const active=photos[getActive()];
-      titleNode.textContent=active.title;categoryNode.textContent=active.category;
-      wheelTrack.querySelectorAll('.wheel-photo').forEach((button,index)=>button.setAttribute('aria-current',index===getActive()?'true':'false'));
-    };
-    const rotateBy=direction=>{pauseUntil=Date.now()+6500;rotation-=step*direction;render();};
-    document.getElementById('wheel-prev').addEventListener('click',()=>rotateBy(-1));
-    document.getElementById('wheel-next').addEventListener('click',()=>rotateBy(1));
-    wheel.addEventListener('mouseenter',()=>{pauseUntil=Number.POSITIVE_INFINITY;});
-    wheel.addEventListener('mouseleave',()=>{pauseUntil=Date.now()+900;});
-    wheel.addEventListener('focusin',()=>{pauseUntil=Date.now()+3000;});
-    wheel.addEventListener('pointerdown',event=>{
-      if(event.pointerType==='mouse'&&event.button!==0)return;
-      dragStart={x:event.clientX,rotation};wheel.classList.add('is-dragging');
-      wheel.setPointerCapture?.(event.pointerId);pauseUntil=Date.now()+8000;
-    });
-    wheel.addEventListener('pointermove',event=>{
-      if(!dragStart)return;
-      rotation=dragStart.rotation+(event.clientX-dragStart.x)*.42;render();
-    });
-    const stopDrag=()=>{dragStart=null;wheel.classList.remove('is-dragging');};
-    wheel.addEventListener('pointerup',stopDrag);wheel.addEventListener('pointercancel',stopDrag);
-    wheel.addEventListener('wheel',event=>{event.preventDefault();rotateBy(event.deltaY>0?1:-1);},{passive:false});
-    updateRadius();render();window.addEventListener('resize',updateRadius,{passive:true});
-    if(!reducedMotion){
-      let previous=0;
-      const animate=time=>{
-        if(previous&&Date.now()>pauseUntil&&!dragStart&&!viewer?.classList.contains('open')){
-          rotation-=(time-previous)*.004;render();
-        }
-        previous=time;requestAnimationFrame(animate);
-      };
-      requestAnimationFrame(animate);
-    }
+    titleNode.textContent='Every frame has a story';
+    categoryNode.textContent='Select any photograph to view it larger';
+    updateRadius();
+    window.addEventListener('resize',updateRadius,{passive:true});
   }
 
   // Ball cursor interaction on desktop only; never intercepts clicks or scrolling.
