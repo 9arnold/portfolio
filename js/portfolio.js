@@ -208,6 +208,34 @@
     });
   }
 
+  // Search and filter the technical resource library when that page is open.
+  const resourceSearch=document.getElementById('resource-search');
+  if(resourceSearch){
+    const resourceCards=Array.from(document.querySelectorAll('.resource-card'));
+    const resourceSections=Array.from(document.querySelectorAll('.resource-section'));
+    const resultCount=document.getElementById('resource-count');
+    const updateResources=()=>{
+      const query=resourceSearch.value.trim().toLowerCase();
+      let visible=0;
+      resourceCards.forEach(card=>{
+        const matches=!query || card.textContent.toLowerCase().includes(query);
+        card.hidden=!matches;
+        if(matches)visible++;
+      });
+      resourceSections.forEach(section=>{
+        const sectionHasResults=Array.from(section.querySelectorAll('.resource-card')).some(card=>!card.hidden);
+        section.hidden=!sectionHasResults;
+      });
+      if(resultCount){
+        resultCount.textContent=query
+          ? visible+' matching '+(visible===1?'resource':'resources')
+          : 'Showing all '+visible+' resources';
+      }
+    };
+    resourceSearch.addEventListener('input',updateResources);
+    updateResources();
+  }
+
   const progress=document.querySelector('.scroll-progress span');
   if(progress){
     const update=()=>{
