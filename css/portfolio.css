@@ -420,9 +420,7 @@ body.viewer-open{overflow:hidden}
 .photo-wheel{cursor:default!important}
 .photo-wheel.is-dragging{cursor:default!important}
 .wheel-photo{cursor:zoom-in!important}
-.wheel-photo:hover,.wheel-photo:focus-visible{
-  transform:rotate(var(--angle)) translateY(calc(var(--orbit)*-1)) rotate(calc(var(--angle)*-1)) scale(5)!important;
-}
+
 
 /* Give the header profile photo a clearer presence. */
 .brand-photo{width:60px;height:60px}
