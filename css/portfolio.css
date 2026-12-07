@@ -227,3 +227,46 @@ body.viewer-open{overflow:hidden}
 }
 
 .gallery-awards .gallery-shot:nth-child(5){display:block}
+
+
+/* Interactive photo wheel */
+.wheel-gallery-section{background:#172b3a;color:#f2eee5;overflow:hidden}
+.wheel-gallery-section .gallery-intro{border-color:rgba(242,238,229,.2)}
+.wheel-gallery-section .gallery-intro h2{color:#f2eee5}
+.wheel-gallery-section .gallery-intro>p{color:#c2c8c7}
+.wheel-gallery-section .gallery-intro .kicker{color:#e6a18b}
+.photo-wheel-shell{max-width:980px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.photo-wheel{position:relative;width:min(76vw,650px);height:min(76vw,650px);max-width:100%;border-radius:50%;isolation:isolate;touch-action:pan-y;cursor:grab}
+.photo-wheel:before,.photo-wheel:after{content:"";position:absolute;inset:4%;border:1px solid rgba(242,238,229,.16);border-radius:50%;pointer-events:none}
+.photo-wheel:after{inset:12%;border-style:dashed;opacity:.55}
+.photo-wheel.is-dragging{cursor:grabbing}
+.photo-wheel-track{position:absolute;inset:0;will-change:transform}
+.wheel-photo{position:absolute;left:50%;top:50%;width:clamp(84px,12vw,142px);height:clamp(110px,15vw,174px);margin-left:calc(clamp(84px,12vw,142px)/-2);margin-top:calc(clamp(110px,15vw,174px)/-2);border:3px solid rgba(242,238,229,.9);padding:0;background:#e7dfd1;box-shadow:0 12px 35px rgba(0,0,0,.35);overflow:hidden;border-radius:4px;transform:rotate(var(--angle)) translateY(calc(var(--orbit)*-1)) rotate(calc(var(--angle)*-1));transform-origin:center;cursor:pointer;transition:filter .25s,box-shadow .25s,border-color .25s}
+.wheel-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.wheel-photo:hover,.wheel-photo:focus-visible{z-index:4;border-color:#e6a18b;box-shadow:0 18px 45px rgba(0,0,0,.55);outline:2px solid #e6a18b;outline-offset:3px}
+.wheel-photo:hover img{transform:scale(1.08)}
+.wheel-photo.is-document img{object-fit:contain;background:#f8f5ed;padding:5px}
+.photo-wheel-center{position:absolute;z-index:2;left:50%;top:50%;width:38%;height:38%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 25%,#2a4658,#0e1e2a 70%);border:1px solid rgba(242,238,229,.28);box-shadow:0 0 0 12px rgba(242,238,229,.025),0 18px 55px rgba(0,0,0,.3);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px}
+.wheel-overline,.photo-wheel-center small,.wheel-caption-kicker{font:500 .6rem 'DM Mono',monospace;letter-spacing:.17em;color:#e6a18b}
+.photo-wheel-center strong{font:700 clamp(1.2rem,3vw,2.35rem)/.98 'Playfair Display',serif;color:#f2eee5;margin:12px 0}
+.photo-wheel-center strong em{font-weight:600;color:#e6a18b}
+.photo-wheel-center small{font-size:.53rem;color:#bdc8c9}
+.wheel-center-mark{font-size:1.1rem;color:#e6a18b;margin-top:10px}
+.wheel-caption{min-height:76px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:28px}
+.wheel-caption strong{font:700 1.25rem 'Playfair Display',serif;color:#f2eee5}
+.wheel-caption>span:last-child{font:400 .72rem 'DM Mono',monospace;color:#aab7ba}
+.wheel-controls{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:14px}
+.wheel-controls button{width:44px;height:44px;border:1px solid rgba(242,238,229,.35);border-radius:50%;background:transparent;color:#f2eee5;font-size:1.3rem;cursor:pointer;transition:background .2s,border-color .2s}
+.wheel-controls button:hover{background:#c94b32;border-color:#c94b32}
+.wheel-controls span{font:500 .6rem 'DM Mono',monospace;letter-spacing:.16em;color:#aab7ba}
+.wheel-hint{margin:14px 0 0;color:#94a4aa;text-align:center;font-size:.76rem}
+@media(max-width:700px){
+ .photo-wheel{width:min(88vw,500px);height:min(88vw,500px)}
+ .wheel-photo{width:clamp(67px,17vw,100px);height:clamp(88px,22vw,132px);margin-left:calc(clamp(67px,17vw,100px)/-2);margin-top:calc(clamp(88px,22vw,132px)/-2)}
+ .photo-wheel-center{width:39%;height:39%;padding:8px}
+ .photo-wheel-center strong{font-size:clamp(1.05rem,4.2vw,1.6rem);margin:8px 0}
+ .wheel-overline{font-size:.48rem}.photo-wheel-center small{font-size:.4rem}
+ .wheel-center-mark{margin-top:5px;font-size:.9rem}
+ .wheel-caption{margin-top:20px}.wheel-hint{max-width:300px;line-height:1.6}
+}
+@media(prefers-reduced-motion:reduce){.photo-wheel-track{will-change:auto}.wheel-photo,.wheel-photo img{transition:none}}
