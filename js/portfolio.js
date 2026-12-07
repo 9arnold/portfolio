@@ -29,10 +29,11 @@
     document.body.classList.add('viewer-open');
   }));
   if (viewer) {
-    viewer.querySelector('.image-viewer-close').addEventListener('click',closeViewer);
-    viewer.querySelector('.image-viewer-prev').addEventListener('click',()=>{if(document.getElementById('photo-wheel'))showWheelImage(activeImage-1);else showImage(activeImage-1);});
-    viewer.querySelector('.image-viewer-next').addEventListener('click',()=>{if(document.getElementById('photo-wheel'))showWheelImage(activeImage+1);else showImage(activeImage+1);});
+    viewer.querySelector('.image-viewer-close').addEventListener('click',event=>{event.stopPropagation();closeViewer();});
+    viewer.querySelector('.image-viewer-prev').addEventListener('click',event=>{event.stopPropagation();if(wheelNavigate)wheelNavigate(activeImage-1);else showImage(activeImage-1);});
+    viewer.querySelector('.image-viewer-next').addEventListener('click',event=>{event.stopPropagation();if(wheelNavigate)wheelNavigate(activeImage+1);else showImage(activeImage+1);});
     viewer.addEventListener('click',event=>{if(event.target===viewer)closeViewer();});
+    viewerImage.addEventListener('click',event=>event.stopPropagation());
     document.addEventListener('keydown',event=>{
       if(!viewer.classList.contains('open'))return;
       if(event.key==='Escape')closeViewer();
@@ -96,8 +97,17 @@
       button.setAttribute('aria-label','View '+photo.title);button.dataset.frame=String(index+1).padStart(2,'0');
       const image=document.createElement('img');image.src=photo.src;image.alt=photo.title;image.loading='lazy';image.decoding='async';
       image.addEventListener('error',()=>{button.hidden=true;});
-      button.appendChild(image);button.addEventListener('click',()=>showWheelImage(index));
+      button.appendChild(image);
       wheelTrack.appendChild(button);
+    });
+    // Delegate clicks from the track so clicks on the image itself always open the same-page viewer.
+    wheelTrack.addEventListener('click',event=>{
+      const button=event.target.closest('.wheel-photo');
+      if(!button || !wheelTrack.contains(button))return;
+      event.preventDefault();
+      event.stopPropagation();
+      const index=Array.from(wheelTrack.querySelectorAll('.wheel-photo')).indexOf(button);
+      if(index>=0)showWheelImage(index);
     });
     const updateRadius=()=>{
       const baseRadius=Math.max(145,Math.min(wheel.clientWidth*.405,330));
