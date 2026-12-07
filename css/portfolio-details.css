@@ -138,32 +138,38 @@ body.viewer-open{overflow:hidden}
 @media(max-width:700px){.work-awards-heading{grid-template-columns:1fr;gap:12px}.work-award-grid{grid-template-columns:1fr}.work-award-card{min-height:0;padding:22px 20px 50px}.work-award-card h3{font-size:1.4rem}.work-award-index{left:20px}}
 
 
-/* Homepage recognition spotlight */
-.recognition-preview{padding:76px 0 82px;background:#172b3a;color:#f2eee5}
-.recognition-preview .kicker{color:#d49a63}
-.recognition-preview-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:30px}
-.recognition-preview-head h2{font:700 clamp(2.5rem,4.4vw,4.3rem)/1.06 'Playfair Display',serif;letter-spacing:-.04em;margin:12px 0 0;color:#f8f5ed}
-.recognition-preview-head h2 em{color:#d49a63}
-.recognition-preview-head .text-link{color:#f2eee5;white-space:nowrap}
-.recognition-preview-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px}
-.recognition-preview-card{min-height:230px;padding:25px;border:1px solid rgba(242,238,229,.2);background:rgba(255,255,255,.035)}
-.recognition-preview-primary{background:#eee8dc;color:#172b3a;border-color:#eee8dc}
-.recognition-preview-date,.recognition-preview-type{display:block;font:500 .65rem 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#d49a63}
-.recognition-preview-primary .recognition-preview-date,.recognition-preview-primary .recognition-preview-type{color:#a54b38}
-.recognition-preview-card h3{font:700 1.65rem/1.2 'Playfair Display',serif;margin:22px 0 10px;color:inherit}
-.recognition-preview-card p{margin:0;color:rgba(242,238,229,.76);font-size:.92rem;line-height:1.75}
-.recognition-preview-primary p{color:#596971}
-.recognition-preview-foot{display:flex;justify-content:space-between;gap:20px;margin-top:23px;padding-top:18px;border-top:1px solid rgba(242,238,229,.2);font:500 .65rem 'DM Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:rgba(242,238,229,.65)}
-.recognition-preview-foot a{color:#d49a63}
-/* Side-by-side sport and professional achievement columns */
-.achievement-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:46px;align-items:start}
-.achievement-columns>.section{min-width:0;padding-top:30px}
-.achievement-columns .medal-grid{grid-template-columns:1fr;gap:0}
-.achievement-columns .medal-card{min-height:0}
-.achievement-columns .work-awards-heading{display:block;margin-bottom:20px}
-.achievement-columns .work-awards-heading>p{margin-top:12px}
-.achievement-columns .work-award-grid{grid-template-columns:1fr;gap:12px}
-.achievement-columns .work-award-card{min-height:0;padding:21px 22px 48px}
-.achievement-columns .work-award-card h3{font-size:1.35rem}
-@media(max-width:900px){.achievement-columns{grid-template-columns:1fr;gap:8px}.achievement-columns .medal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.achievement-columns .work-award-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.recognition-preview-grid{grid-template-columns:1fr 1fr}.recognition-preview-primary{grid-column:1/-1}}
-@media(max-width:620px){.recognition-preview{padding:56px 0}.recognition-preview-head{display:block}.recognition-preview-head .text-link{display:inline-block;margin-top:18px}.recognition-preview-grid{grid-template-columns:1fr}.recognition-preview-primary{grid-column:auto}.recognition-preview-foot{display:block;line-height:2}.recognition-preview-foot a{display:block}.achievement-columns .medal-grid,.achievement-columns .work-award-grid{grid-template-columns:1fr}}
+/* Editorial achievement composition: parallel stories, not repeated cards */
+.achievement-columns{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(30px,5vw,72px);align-items:start}
+.achievement-columns>.section{min-width:0;padding:36px 0 58px}
+.achievement-columns>.section>h2{min-height:2.2em;margin-bottom:20px}
+.achievement-columns>.section:first-child{position:relative}
+.achievement-columns>.section:first-child:before{content:"";position:absolute;left:27px;top:112px;bottom:40px;width:1px;background:linear-gradient(var(--sand),rgba(23,43,58,.08))}
+.achievement-columns .medal-grid{display:block}
+.achievement-columns .medal-card{position:relative;min-height:0;margin:0;padding:19px 12px 20px 102px;background:transparent;border:0;border-top:1px solid var(--line);box-shadow:none}
+.achievement-columns .medal-card:last-child{border-bottom:1px solid var(--line)}
+.achievement-columns .medal-card:hover{transform:translateX(5px);box-shadow:none;background:rgba(255,255,255,.35);border-color:rgba(201,75,50,.25)}
+.achievement-columns .medal-seal{left:0;top:21px;width:54px;height:54px}
+.achievement-columns .medal-card .meta{font-size:.64rem}
+.achievement-columns .medal-card h3{font-size:1.23rem;line-height:1.25;margin:6px 0}
+.achievement-columns .medal-card p{font-size:.88rem;line-height:1.65;margin:4px 0 0}
+.achievement-columns .work-awards-heading{display:block;margin-bottom:18px}
+.achievement-columns .work-awards-heading>p{margin-top:10px;font-size:.9rem}
+.achievement-columns .work-award-grid{display:block;border-top:1px solid var(--line)}
+.achievement-columns .work-award-card{min-height:0;margin:0;padding:19px 14px 22px 19px;background:transparent;border:0;border-bottom:1px solid var(--line);overflow:visible;transition:background .25s,transform .25s}
+.achievement-columns .work-award-card:before{width:2px;height:0;transition:height .25s}
+.achievement-columns .work-award-card:hover{transform:translateX(5px);box-shadow:none;background:rgba(255,255,255,.35)}
+.achievement-columns .work-award-card:hover:before{height:100%}
+.achievement-columns .work-award-card.work-award-featured{background:linear-gradient(105deg,rgba(233,227,215,.8),rgba(248,245,237,.18));border-left:0}
+.achievement-columns .work-award-top{padding-bottom:10px;border:0}
+.achievement-columns .work-award-year{font-size:1.22rem}
+.achievement-columns .work-award-issuer{font-size:.59rem}
+.achievement-columns .work-award-label{margin-top:0;font-size:.62rem}
+.achievement-columns .work-award-card h3{font-size:1.24rem;line-height:1.25;margin:6px 0}
+.achievement-columns .work-award-card>p{font-size:.86rem;line-height:1.65}
+.achievement-columns .work-award-impact{margin-top:11px;padding:10px 12px;background:rgba(233,227,215,.62)}
+.achievement-columns .work-award-impact strong{font-size:.84rem;margin:3px 0}
+.achievement-columns .work-award-impact p{font-size:.78rem;line-height:1.55}
+.achievement-columns .work-award-index{left:auto;right:14px;bottom:8px;font-size:.54rem;opacity:.65}
+.achievement-columns .work-award-card>.link{margin-top:10px;font-size:.72rem}
+@media(max-width:900px){.achievement-columns{grid-template-columns:1fr;gap:0}.achievement-columns>.section{padding:28px 0 38px}.achievement-columns>.section>h2{min-height:0}.achievement-columns>.section:first-child:before{bottom:25px}}
+@media(max-width:700px){.achievement-columns .medal-card{padding:17px 8px 18px 82px}.achievement-columns .medal-seal{width:46px;height:46px;left:0;top:19px;font-size:.5rem}.achievement-columns .medal-card h3,.achievement-columns .work-award-card h3{font-size:1.14rem}.achievement-columns .work-award-card{padding:17px 8px 22px 12px}.achievement-columns .work-award-issuer{max-width:58%;line-height:1.5}.achievement-columns .work-award-index{right:8px}}
