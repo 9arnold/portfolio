@@ -281,7 +281,7 @@ body.viewer-open{overflow:hidden}
 .image-viewer-count{position:fixed;bottom:5px;left:50%;transform:translateX(-50%);color:#d2d9dc;font-size:.7rem}
 @media(max-width:700px){.achievement-wheel{width:96vw;height:96vw}.achievement-wheel-photo{width:clamp(48px,13vw,76px);height:clamp(64px,17vw,100px);margin-left:calc(clamp(48px,13vw,76px)/-2);margin-top:calc(clamp(64px,17vw,100px)/-2)}.achievement-wheel-photo:nth-child(even){width:42px;height:56px;margin-left:-21px;margin-top:-28px}.achievement-wheel-center{width:35%;height:35%}.achievement-wheel-center strong{font-size:1rem}.image-viewer img{max-width:90vw;max-height:75vh}}
 
-/* Click the enlarged certificate/photo once more to toggle a 3× detail zoom. */
+/* Click the image in the viewer to toggle a 2× detail zoom. */
 .image-viewer{overflow:auto}
 .image-viewer img{transition:transform .28s ease;transform-origin:center center;cursor:zoom-in}
 .image-viewer img.zoomed{transform:scale(2);cursor:zoom-out;max-width:none;max-height:none}
