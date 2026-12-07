@@ -19,7 +19,7 @@
     viewer.classList.remove('open');
     viewer.setAttribute('aria-hidden','true');
     document.body.classList.remove('viewer-open');
-    if (viewerImage) viewerImage.src = '';
+    if (viewerImage) { viewerImage.src = ''; viewerImage.classList.remove('zoomed'); }
   };
   galleryLinks.forEach((link,index) => link.addEventListener('click',event => {
     event.preventDefault();
@@ -33,7 +33,7 @@
     viewer.querySelector('.image-viewer-prev').addEventListener('click',event=>{event.stopPropagation();if(wheelNavigate)wheelNavigate(activeImage-1);else showImage(activeImage-1);});
     viewer.querySelector('.image-viewer-next').addEventListener('click',event=>{event.stopPropagation();if(wheelNavigate)wheelNavigate(activeImage+1);else showImage(activeImage+1);});
     viewer.addEventListener('click',event=>{if(event.target===viewer)closeViewer();});
-    viewerImage.addEventListener('click',event=>event.stopPropagation());
+    viewerImage.addEventListener('click',event=>{event.stopPropagation();viewerImage.classList.toggle('zoomed');});
     document.addEventListener('keydown',event=>{
       if(!viewer.classList.contains('open'))return;
       if(event.key==='Escape')closeViewer();
@@ -118,6 +118,68 @@
     categoryNode.textContent='Select any photograph to view it larger';
     updateRadius();
     window.addEventListener('resize',updateRadius,{passive:true});
+  }
+
+
+  // Static achievement wheel — same fixed layout and in-page image viewer as the homepage.
+  const achievementWheel = document.getElementById('photo-wheel');
+  const achievementTrack = document.getElementById('photo-wheel-track');
+  if (achievementWheel && achievementTrack) {
+    const achievementPhotos = [
+      {src:'images/1.jpg',title:'Where it began',category:'Table tennis'},
+      {src:'images/2.jpg',title:'A moment from the journey',category:'Table tennis'},
+      {src:'images/3.jpg',title:'Competition memories',category:'Table tennis'},
+      {src:'images/4.jpg',title:'The athlete years',category:'Table tennis'},
+      {src:'images/5.jpg',title:'On and off the court',category:'Personal'},
+      {src:'images/6.jpg',title:'A day to remember',category:'Personal'},
+      {src:'images/7.jpg',title:'The journey continues',category:'Personal'},
+      {src:'images/8.jpg',title:'A proud moment',category:'Table tennis'},
+      {src:'images/10.jpg',title:'A milestone',category:'Table tennis'},
+      {src:'images/11.jpg',title:'A special memory',category:'Personal'},
+      {src:'images/12.jpg',title:'The tournament trail',category:'Table tennis'},
+      {src:'images/13.jpg',title:'Making memories',category:'Personal'},
+      {src:'images/14.jpg',title:'A moment of pride',category:'Table tennis'},
+      {src:'images/15.jpg',title:'The sporting journey',category:'Table tennis'},
+      {src:'images/16.jpg',title:'A frame from the journey',category:'Personal'},
+      {src:'images/17.jpg',title:'The work behind the win',category:'Table tennis'},
+      {src:'images/18.jpg',title:'A journey of discipline',category:'Table tennis'},
+      {src:'images/19.jpg',title:'Competition day',category:'Table tennis'},
+      {src:'images/20.jpg',title:'On the podium',category:'Table tennis'},
+      {src:'images/21.jpg',title:'The reward',category:'Table tennis'},
+      {src:'images/22.jpg',title:'State ranking · 2024',category:'Table tennis'},
+      {src:'images/ApplauseAward.jpg',title:'Applause Award · 2022',category:'Work recognition'},
+      {src:'images/ApplauseAward2.jpg',title:'Applause Award · 2023',category:'Work recognition'},
+      {src:'images/Code Wizard Award.jpg',title:'Code Wizard · 2023',category:'Work recognition'},
+      {src:'images/I’ll Be There For You.jpg',title:'I’ll Be There For You · 2025',category:'Work recognition'},
+      {src:'images/stackOverflow.jpg',title:'Top 400 · 2024',category:'Developer community'}
+    ];
+    const count=achievementPhotos.length, step=360/count;
+    achievementPhotos.forEach((photo,index)=>{
+      const button=document.createElement('button');button.type='button';button.className='achievement-wheel-photo';
+      button.setAttribute('aria-label','View '+photo.title);button.dataset.index=index;
+      const img=document.createElement('img');img.src=photo.src;img.alt=photo.title;img.loading='lazy';
+      img.addEventListener('error',()=>button.hidden=true);button.appendChild(img);achievementTrack.appendChild(button);
+    });
+    const arrange=()=>{
+      const radius=Math.min(achievementWheel.clientWidth*.40,300);
+      achievementTrack.querySelectorAll('.achievement-wheel-photo').forEach((button,index)=>{
+        button.style.setProperty('--angle',(index*step)+'deg');
+        button.style.setProperty('--orbit',(radius*(index%2===0?1:.68))+'px');
+      });
+    };
+    achievementTrack.addEventListener('click',event=>{
+      const button=event.target.closest('.achievement-wheel-photo');if(!button)return;
+      const photo=achievementPhotos[Number(button.dataset.index)];
+      if(!viewer||!viewerImage)return;
+      viewerImage.src=photo.src;viewerImage.alt=photo.title;
+      viewer.querySelector('.image-viewer-title').textContent=photo.title;
+      activeImage=Number(button.dataset.index);
+      viewer.querySelector('.image-viewer-count').textContent=String(activeImage+1).padStart(2,'0')+' / '+count;
+      viewer.classList.add('open');viewer.setAttribute('aria-hidden','false');document.body.classList.add('viewer-open');
+    });
+    document.getElementById('wheel-active-title').textContent='Every frame has a story';
+    document.getElementById('wheel-active-category').textContent='Select a photograph to view it larger';
+    arrange();window.addEventListener('resize',arrange,{passive:true});
   }
 
   // Ball cursor interaction on desktop only; never intercepts clicks or scrolling.
