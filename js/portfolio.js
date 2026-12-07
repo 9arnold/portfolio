@@ -45,7 +45,7 @@
   // Homepage interactive photo wheel. Files are all present in the images directory.
   const wheel = document.getElementById('photo-wheel');
   const wheelTrack = document.getElementById('photo-wheel-track');
-  if (wheel && wheelTrack) {
+  if (wheel && wheelTrack && wheel.classList.contains('photo-wheel')) {
     const photos = [
       {src:'images/1.jpg',title:'Where it began',category:'Table tennis',kind:'sport'},
       {src:'images/2.jpg',title:'A moment from the journey',category:'Table tennis',kind:'sport'},
@@ -124,7 +124,7 @@
   // Static achievement wheel — same fixed layout and in-page image viewer as the homepage.
   const achievementWheel = document.getElementById('photo-wheel');
   const achievementTrack = document.getElementById('photo-wheel-track');
-  if (achievementWheel && achievementTrack) {
+  if (achievementWheel && achievementTrack && achievementWheel.classList.contains('achievement-wheel')) {
     const achievementPhotos = [
       {src:'images/1.jpg',title:'Where it began',category:'Table tennis'},
       {src:'images/2.jpg',title:'A moment from the journey',category:'Table tennis'},
@@ -154,6 +154,17 @@
       {src:'images/stackOverflow.jpg',title:'Top 400 · 2024',category:'Developer community'}
     ];
     const count=achievementPhotos.length, step=360/count;
+    const showAchievementImage = index => {
+      if(!viewer || !viewerImage) return;
+      const i=((index % count) + count) % count;
+      const photo=achievementPhotos[i];
+      viewerImage.src=photo.src;viewerImage.alt=photo.title;viewerImage.classList.remove('zoomed');
+      viewer.querySelector('.image-viewer-title').textContent=photo.title;
+      activeImage=i;
+      viewer.querySelector('.image-viewer-count').textContent=String(i+1).padStart(2,'0')+' / '+count;
+      viewer.classList.add('open');viewer.setAttribute('aria-hidden','false');document.body.classList.add('viewer-open');
+    };
+    wheelNavigate = showAchievementImage;
     achievementPhotos.forEach((photo,index)=>{
       const button=document.createElement('button');button.type='button';button.className='achievement-wheel-photo';
       button.setAttribute('aria-label','View '+photo.title);button.dataset.index=index;
@@ -168,14 +179,8 @@
       });
     };
     achievementTrack.addEventListener('click',event=>{
-      const button=event.target.closest('.achievement-wheel-photo');if(!button)return;
-      const photo=achievementPhotos[Number(button.dataset.index)];
-      if(!viewer||!viewerImage)return;
-      viewerImage.src=photo.src;viewerImage.alt=photo.title;
-      viewer.querySelector('.image-viewer-title').textContent=photo.title;
-      activeImage=Number(button.dataset.index);
-      viewer.querySelector('.image-viewer-count').textContent=String(activeImage+1).padStart(2,'0')+' / '+count;
-      viewer.classList.add('open');viewer.setAttribute('aria-hidden','false');document.body.classList.add('viewer-open');
+      const button=event.target.closest('.achievement-wheel-photo');if(!button || !achievementTrack.contains(button))return;
+      showAchievementImage(Number(button.dataset.index));
     });
     document.getElementById('wheel-active-title').textContent='Every frame has a story';
     document.getElementById('wheel-active-category').textContent='Select a photograph to view it larger';
