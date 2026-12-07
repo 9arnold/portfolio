@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2eee5">
+<meta name="description" content="Take a quick table tennis rally. A lightweight mini-game by Arnold Joseph.">
+<title>Play Table Tennis | Arnold Joseph</title>
+<link rel="stylesheet" href="css/portfolio-details.css">
+<link rel="stylesheet" href="css/table-tennis-game.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Arnold Joseph home"><img class="brand-photo" src="images/profile.jpg" alt="Arnold Joseph">ARNOLD<span>.</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="Experience.html">Experience</a>
+      <a href="Achievements.html">Achievements</a>
+      <a href="Motivation.html">Training &amp; mindset</a>
+      <a href="CodingArticle.html">Coding resources</a>
+      <a href="CodingQuestions.html">Stack Overflow</a>
+      <a href="TableTennis.html" aria-current="page">Play</a>
+      <a href="https://www.linkedin.com/in/arnoldjoseph9/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap game-page">
+  <section class="hero game-hero">
+    <div class="kicker">A quick break / Table tennis</div>
+    <h1>Ready for a<br><em>little rally?</em></h1>
+    <p>A tiny table-tennis challenge. Play against the computer, keep the ball alive and be the first to reach seven points.</p>
+  </section>
+
+  <section class="section game-section" aria-labelledby="game-title">
+    <div class="game-heading">
+      <div><div class="meta">THE MINI GAME</div><h2 id="game-title">Rally break</h2></div>
+      <p>First to 7 wins. No downloads, no game engine and no waiting for assets.</p>
+    </div>
+    <div class="game-shell">
+      <div class="game-scoreboard" aria-label="Game score">
+        <div class="score-player"><span>YOU</span><strong id="player-score">0</strong></div>
+        <div class="score-divider">FIRST TO 7</div>
+        <div class="score-player score-opponent"><span>COMPUTER</span><strong id="computer-score">0</strong></div>
+      </div>
+      <div class="game-canvas-wrap">
+        <canvas id="tt-game" width="720" height="400" aria-label="Table tennis game. Move your paddle with the up and down arrow keys or W and S keys. On touch screens, move your finger up and down on the table.">Your browser does not support canvas.</canvas>
+        <div class="game-overlay" id="game-overlay">
+          <span class="game-overlay-kicker">ONE MORE POINT</span>
+          <strong id="overlay-title">Ready to rally?</strong>
+          <p id="overlay-copy">Move with ↑ / ↓ or W / S. On mobile, drag on the table to move your paddle.</p>
+          <button class="button game-start" id="start-game" type="button">Start game ↗</button>
+        </div>
+      </div>
+      <div class="game-controls">
+        <div class="game-status" id="game-status" aria-live="polite">Waiting for the first serve.</div>
+        <div class="game-control-actions">
+          <button class="game-text-button" id="pause-game" type="button" disabled>Pause</button>
+          <button class="game-text-button" id="reset-game" type="button">Reset score</button>
+        </div>
+      </div>
+    </div>
+    <div class="game-howto">
+      <div><span class="meta">DESKTOP</span><strong>↑ / ↓ or W / S</strong><p>Move your paddle up and down.</p></div>
+      <div><span class="meta">TOUCH</span><strong>Drag on the table</strong><p>Move your finger to position your paddle.</p></div>
+      <div><span class="meta">THE GOAL</span><strong>Reach 7 points</strong><p>Return the ball and beat the computer.</p></div>
+    </div>
+  </section>
+  <section class="game-signoff">
+    <div><span class="meta">FROM THE TABLE</span><h2>Read the ball.<br><em>Trust your response.</em></h2></div>
+    <a class="link" href="Achievements.html">Explore my table tennis journey ↗</a>
+  </section>
+</main>
+<footer class="footer"><div class="wrap"><span>© 2026 Arnold Joseph · Engineer × Athlete</span><span><a class="link" href="index.html">Back to homepage ↗</a></span></div></footer>
+<script defer src="js/table-tennis-game.js"></script>
+</body>
+</html>
