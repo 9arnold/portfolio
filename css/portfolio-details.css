@@ -139,8 +139,8 @@ body.viewer-open{overflow:hidden}
 
 
 /* Editorial achievement composition: parallel stories, not repeated cards */
-.achievement-columns{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(30px,5vw,72px);align-items:start}
-.achievement-columns>.section{min-width:0;padding:36px 0 58px}
+.achievement-columns{display:block;align-items:initial}
+.achievement-columns>.section{min-width:0;padding:48px 0 58px;border-bottom:1px solid var(--line)}
 .achievement-columns>.section>h2{min-height:2.2em;margin-bottom:20px}
 .achievement-columns>.section:not(.work-awards){position:relative}
 .achievement-columns .medal-grid{position:relative;display:block}
@@ -154,12 +154,12 @@ body.viewer-open{overflow:hidden}
 .achievement-columns .medal-card p{font-size:.88rem;line-height:1.65;margin:4px 0 0}
 .achievement-columns .work-awards-heading{display:block;margin-bottom:18px}
 .achievement-columns .work-awards-heading>p{margin-top:10px;font-size:.9rem}
-.achievement-columns .work-award-grid{display:block;border-top:1px solid var(--line)}
+.achievement-columns .work-award-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;border-top:1px solid var(--line)}
 .achievement-columns .work-award-card{min-height:0;margin:0;padding:19px 14px 22px 19px;background:transparent;border:0;border-bottom:1px solid var(--line);overflow:visible;transition:background .25s,transform .25s}
 .achievement-columns .work-award-card:before{width:2px;height:0;transition:height .25s}
 .achievement-columns .work-award-card:hover{transform:translateX(5px);box-shadow:none;background:rgba(255,255,255,.35)}
 .achievement-columns .work-award-card:hover:before{height:100%}
-.achievement-columns .work-award-card.work-award-featured{background:linear-gradient(105deg,rgba(233,227,215,.8),rgba(248,245,237,.18));border-left:0}
+.achievement-columns .work-award-card.work-award-featured{grid-column:1 / -1;background:linear-gradient(105deg,rgba(233,227,215,.8),rgba(248,245,237,.18));border-left:0}
 .achievement-columns .work-award-top{padding-bottom:10px;border:0}
 .achievement-columns .work-award-year{font-size:1.22rem}
 .achievement-columns .work-award-issuer{font-size:.59rem}
@@ -171,7 +171,7 @@ body.viewer-open{overflow:hidden}
 .achievement-columns .work-award-impact p{font-size:.78rem;line-height:1.55}
 .achievement-columns .work-award-index{left:auto;right:14px;bottom:8px;font-size:.54rem;opacity:.65}
 .achievement-columns .work-award-card>.link{margin-top:10px;font-size:.72rem}
-@media(max-width:900px){.achievement-columns{grid-template-columns:1fr;gap:0}.achievement-columns>.section{padding:28px 0 38px}.achievement-columns>.section>h2{min-height:0}}
+@media(max-width:900px){.achievement-columns>.section{padding:32px 0 42px}.achievement-columns>.section>h2{min-height:0}.achievement-columns .work-award-grid{grid-template-columns:1fr}.achievement-columns .work-award-card.work-award-featured{grid-column:auto}}
 @media(max-width:700px){.achievement-columns .medal-card{padding:17px 8px 18px 82px}.achievement-columns .medal-seal{width:46px;height:46px;left:0;top:19px;font-size:.5rem}.achievement-columns .medal-card h3,.achievement-columns .work-award-card h3{font-size:1.14rem}.achievement-columns .work-award-card{padding:17px 8px 22px 12px}.achievement-columns .work-award-issuer{max-width:58%;line-height:1.5}.achievement-columns .work-award-index{right:8px}}
 
 
