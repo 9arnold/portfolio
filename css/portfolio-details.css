@@ -409,3 +409,160 @@ body.viewer-open{overflow:hidden}
   .resource-card{min-height:0;padding:20px}
 }
 
+
+
+/* Consistent touch-first navigation and page rhythm across secondary pages. */
+@media(max-width:900px){
+  .top .wrap{width:calc(100% - 36px);align-items:flex-start;flex-direction:column;gap:8px;padding:12px 0 9px;min-height:0}
+  .nav{width:100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:8px;padding:1px 1px 7px;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:0 0 auto;min-height:42px;padding:8px 11px;font-size:.78rem;scroll-snap-align:start}
+}
+@media(max-width:700px){
+  html{scroll-padding-top:112px}
+  body{font-size:16px;line-height:1.7}
+  .wrap{width:calc(100% - 32px)}
+  .top .wrap{width:calc(100% - 28px);gap:6px;padding:10px 0 7px}
+  .brand{font-size:.98rem;gap:8px;letter-spacing:.13em}
+  .brand-photo{width:48px;height:48px}
+  .nav{gap:6px;padding-bottom:5px}
+  .nav a{min-height:42px;padding:8px 10px;font-size:.76rem}
+  .nav a[aria-current="page"]:after{bottom:2px}
+  .hero{padding:53px 0 36px}
+  .hero h1{font-size:clamp(2.6rem,10.5vw,4rem);line-height:1.01;letter-spacing:-.05em;margin:16px 0}
+  .hero p{font-size:1rem;line-height:1.72}
+  .hero .kicker,.hero .meta{font-size:.64rem;letter-spacing:.12em}
+  .hero .link{min-height:42px;display:inline-flex;align-items:center}
+  .section{padding:28px 0 42px}
+  .section h2{font-size:clamp(2rem,8.4vw,2.7rem);line-height:1.06;margin-bottom:18px}
+  .section h3{overflow-wrap:anywhere}
+  .grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .card{padding:20px 0}
+  .card h3{font-size:1.32rem;line-height:1.2}
+  .card p{font-size:.94rem;line-height:1.72}
+  .link,.so-profile-link{min-height:42px;display:inline-flex;align-items:center}
+  .button{min-height:46px;padding:11px 14px;font-size:.76rem}
+  .rowcard,.career-entry{grid-template-columns:minmax(0,1fr);gap:6px;padding:18px 0 25px}
+  .rowcard .when{font-size:.75rem}
+  .career-timeline{padding-left:22px}
+  .career-entry:before{left:-21px}
+  .career-entry h3{font-size:1.35rem}
+  .rowcard p,.rowcard li{font-size:.94rem;line-height:1.72}
+  .career-entry ul{padding-left:18px;margin:10px 0}
+  .career-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 15px;margin-bottom:25px;padding:17px 0}
+  .career-metric strong{font-size:2rem}
+  .career-metric span{font-size:.75rem}
+  .toolkit-heading,.resource-library-heading,.training-section-heading,.resource-section-heading{align-items:flex-start;flex-direction:column;gap:10px}
+  .toolkit-heading h2,.resource-library-heading h2,.training-section-heading h2,.resource-section-heading h2{font-size:2.2rem}
+  .toolkit-heading>p,.resource-library-heading>p,.training-section-heading>p,.resource-section-heading>p{font-size:.91rem;line-height:1.7}
+  .toolkit-groups{grid-template-columns:1fr}
+  .toolkit-group{padding:16px 0}
+  .toolkit-group .pill{font-size:.66rem;padding:8px 9px}
+  .work-awards-heading{grid-template-columns:1fr;gap:10px}
+  .work-awards-heading>p{font-size:.92rem;line-height:1.7}
+  .work-award-grid{grid-template-columns:1fr;gap:11px}
+  .work-award-card{min-height:0;padding:21px 16px 46px 68px}
+  .work-award-card h3{font-size:1.26rem;line-height:1.18}
+  .work-award-card>p{font-size:.88rem;line-height:1.65}
+  .work-award-top{align-items:flex-start;flex-direction:column;gap:4px;padding-bottom:12px}
+  .work-award-year{font-size:1.25rem}
+  .work-award-issuer{max-width:100%;text-align:left;font-size:.58rem}
+  .work-award-label{font-size:.62rem;margin-top:13px}
+  .work-award-seal{left:11px;top:20px;width:42px;height:42px;font-size:1rem}
+  .work-award-impact{margin-top:14px;padding:12px}
+  .work-award-index{left:68px;bottom:15px;font-size:.55rem}
+  .medal-grid{grid-template-columns:1fr;gap:10px}
+  .medal-card{min-height:0;padding:20px 14px 20px 78px}
+  .medal-seal{left:13px;top:21px;width:48px;height:48px}
+  .medal-card h3{font-size:1.22rem}
+  .medal-card p{font-size:.9rem;line-height:1.65}
+  .achievement-wheel{width:min(94vw,500px);height:min(94vw,500px);margin-inline:auto}
+  .achievement-wheel-photo{width:clamp(46px,12vw,68px);height:clamp(62px,16vw,91px);margin-left:calc(clamp(46px,12vw,68px)/-2);margin-top:calc(clamp(62px,16vw,91px)/-2);padding:2px}
+  .achievement-wheel-photo:nth-child(even){width:clamp(39px,10vw,55px);height:clamp(52px,13.5vw,74px);margin-left:calc(clamp(39px,10vw,55px)/-2);margin-top:calc(clamp(52px,13.5vw,74px)/-2)}
+  .achievement-wheel-center{width:37%;height:37%;padding:8px}
+  .achievement-wheel-center>span{font-size:.42rem;letter-spacing:.1em}
+  .achievement-wheel-center strong{font-size:clamp(.92rem,3.9vw,1.2rem);margin:7px 0}
+  .achievement-wheel-center small{font-size:.37rem;letter-spacing:.08em}
+  .achievement-wheel-caption{margin-top:15px}
+  .achievement-wheel-caption strong{font-size:1.12rem}
+  .achievement-wheel-caption span{font-size:.7rem;line-height:1.55}
+  .gallery-intro{grid-template-columns:1fr;gap:12px;padding-bottom:20px;margin-bottom:24px}
+  .gallery-intro h2{font-size:clamp(2.65rem,10vw,3.8rem);line-height:1}
+  .gallery-intro>p{font-size:.9rem;line-height:1.68}
+  .gallery-spread-head{display:block;margin-bottom:15px}
+  .gallery-spread-head h3{font-size:1.8rem}
+  .gallery-spread-head>p{margin-top:8px;font-size:.83rem}
+  .gallery-spread-layout{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:8px}
+  .gallery-shot:first-child{grid-column:1/-1;grid-row:auto;min-height:205px}
+  .gallery-shot:nth-child(2),.gallery-shot:nth-child(3),.gallery-shot:nth-child(4){grid-column:auto;grid-row:auto;min-height:135px}
+  .gallery-awards .gallery-spread-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .gallery-awards .gallery-shot,.gallery-awards .gallery-shot:nth-child(4),.gallery-awards .gallery-shot:nth-child(5){grid-column:auto;min-height:0;padding:8px}
+  .gallery-awards .gallery-shot img{height:auto;aspect-ratio:4/3;object-fit:contain}
+  .gallery-awards .gallery-shot-caption{margin-top:7px}
+  .gallery-awards .gallery-shot-caption strong{font-size:.67rem;line-height:1.35}
+  .image-viewer{padding:16px 8px 66px;gap:8px}
+  .image-viewer img{max-width:calc(100vw - 82px);max-height:70svh}
+  .image-viewer button{width:40px;height:40px}
+  .image-viewer-prev,.image-viewer-next{top:auto;bottom:10px;transform:none}
+  .image-viewer-prev{left:calc(50% - 54px)}
+  .image-viewer-next{right:calc(50% - 54px)}
+  .image-viewer-title{bottom:51px;max-width:80vw;font-size:.85rem}
+  .image-viewer-count{bottom:14px;font-size:.58rem}
+  .so-profile{padding-top:5px}
+  .so-profile-heading{display:block;margin-bottom:18px}
+  .so-profile-heading h2{font-size:2.2rem}
+  .so-profile-link{margin-top:9px}
+  .so-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .so-stat{min-height:112px;padding:14px 12px}
+  .so-stat strong{font-size:2rem}
+  .so-stat span{font-size:.61rem}
+  .so-stat small{font-size:.7rem}
+  .so-badges{gap:12px 18px;padding:16px 0;justify-content:space-between}
+  .so-badge{gap:6px}
+  .so-badge strong{font-size:1.05rem}
+  .so-badge span:last-child{font-size:.72rem}
+  .so-section-heading{display:block;margin-bottom:18px}
+  .so-section-heading h2{font-size:2rem}
+  .so-section-heading p{font-size:.9rem;margin-top:8px}
+  .so-tags{gap:8px;margin-bottom:20px}
+  .so-tags span{gap:8px;padding:9px 10px;font-size:.73rem}
+  .so-actions{grid-template-columns:1fr;gap:10px}
+  .so-action{min-height:0;padding:17px;gap:8px}
+  .so-action strong{font-size:1.2rem}
+  .so-league-highlight{grid-template-columns:1fr;gap:9px;padding:16px}
+  .so-league-highlight strong{font-size:2.2rem}
+  .so-closing,.resource-note,.training-cta{grid-template-columns:1fr;padding:24px 18px}
+  .so-closing .button,.resource-note .button,.training-cta .button{grid-column:1;grid-row:auto;justify-self:start;white-space:normal}
+  .resource-toolbar{grid-template-columns:1fr;gap:8px;padding:13px}
+  .resource-toolbar input{min-height:46px;font-size:16px}
+  .resource-toolbar>span{grid-column:auto;text-align:left}
+  .resource-jump-links{gap:7px}
+  .resource-jump-links a{min-height:40px;display:inline-flex;align-items:center;font-size:.61rem;padding:7px 10px}
+  .resource-section{padding-top:27px}
+  .resource-section-heading{padding-bottom:15px}
+  .resource-section-heading h2{font-size:2.3rem}
+  .resource-grid,.training-resource-grid{grid-template-columns:1fr}
+  .resource-card,.training-resource-card{min-height:0;padding:18px 16px}
+  .resource-card h3,.training-resource-card h3{font-size:1.22rem}
+  .resource-card p,.training-resource-card p{font-size:.88rem;line-height:1.65}
+  .resource-card .link,.training-resource-card .link{min-height:42px}
+  .resource-hero-meta{gap:8px 12px;font-size:.55rem}
+  .footer .wrap{align-items:flex-start;flex-direction:column;gap:8px}
+  .footer .link{min-height:38px}
+}
+@media(max-width:390px){
+  .wrap{width:calc(100% - 28px)}
+  .nav a{font-size:.72rem;padding:7px 9px}
+  .brand-photo{width:45px;height:45px}
+  .hero h1{font-size:2.55rem}
+  .work-award-card{padding-left:62px}
+  .work-award-index{left:62px}
+  .work-award-seal{left:9px;width:39px;height:39px}
+  .so-stat{padding:12px 9px}
+  .so-stat strong{font-size:1.8rem}
+  .gallery-awards .gallery-spread-layout{grid-template-columns:1fr}
+  .gallery-awards .gallery-shot img{aspect-ratio:16/10}
+  .achievement-wheel-center>span{font-size:.36rem}
+  .achievement-wheel-center strong{font-size:.84rem}
+  .achievement-wheel-center small{font-size:.32rem}
+}
