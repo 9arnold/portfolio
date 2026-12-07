@@ -142,7 +142,7 @@ body.viewer-open{overflow:hidden}
 .achievement-columns{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(30px,5vw,72px);align-items:start}
 .achievement-columns>.section{min-width:0;padding:36px 0 58px}
 .achievement-columns>.section>h2{min-height:2.2em;margin-bottom:20px}
-.achievement-columns>.section:first-child{position:relative}
+.achievement-columns>.section:not(.work-awards){position:relative}
 .achievement-columns .medal-grid{position:relative;display:block}
 .achievement-columns .medal-grid:before{content:"";position:absolute;z-index:0;left:27px;top:0;bottom:0;width:1px;background:linear-gradient(var(--sand),rgba(23,43,58,.08))}
 .achievement-columns .medal-card{position:relative;min-height:0;margin:0;padding:19px 12px 20px 102px;background:transparent;border:0;border-top:1px solid var(--line);box-shadow:none}
@@ -171,7 +171,7 @@ body.viewer-open{overflow:hidden}
 .achievement-columns .work-award-impact p{font-size:.78rem;line-height:1.55}
 .achievement-columns .work-award-index{left:auto;right:14px;bottom:8px;font-size:.54rem;opacity:.65}
 .achievement-columns .work-award-card>.link{margin-top:10px;font-size:.72rem}
-@media(max-width:900px){.achievement-columns{grid-template-columns:1fr;gap:0}.achievement-columns>.section{padding:28px 0 38px}.achievement-columns>.section>h2{min-height:0}.achievement-columns>.section:first-child:before{bottom:25px}}
+@media(max-width:900px){.achievement-columns{grid-template-columns:1fr;gap:0}.achievement-columns>.section{padding:28px 0 38px}.achievement-columns>.section>h2{min-height:0}}
 @media(max-width:700px){.achievement-columns .medal-card{padding:17px 8px 18px 82px}.achievement-columns .medal-seal{width:46px;height:46px;left:0;top:19px;font-size:.5rem}.achievement-columns .medal-card h3,.achievement-columns .work-award-card h3{font-size:1.14rem}.achievement-columns .work-award-card{padding:17px 8px 22px 12px}.achievement-columns .work-award-issuer{max-width:58%;line-height:1.5}.achievement-columns .work-award-index{right:8px}}
 
 
