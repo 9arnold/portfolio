@@ -396,3 +396,17 @@ body.viewer-open{overflow:hidden}
 .image-viewer-close{position:fixed}
 .image-viewer-title{bottom:52px;font-size:1rem;letter-spacing:.02em}
 @media(max-width:700px){.image-viewer img{max-width:88vw;max-height:72vh}.wheel-photo:hover,.wheel-photo:focus-visible{transform:rotate(var(--angle)) translateY(calc(var(--orbit)*-1)) rotate(calc(var(--angle)*-1)) scale(1.12)}}
+
+
+/* Final hover fix: preserve the card's orbit position, scale the whole card,
+   and lift the track above the centre medallion while hovered. */
+.photo-wheel-track{z-index:3}
+.photo-wheel-center{z-index:2}
+.wheel-photo{transform-origin:center center;transition:transform .32s cubic-bezier(.2,.8,.2,1),filter .25s,box-shadow .25s,border-color .25s!important}
+.wheel-photo:hover,.wheel-photo:focus-visible{
+  transform:rotate(var(--angle)) translateY(calc(var(--orbit)*-1)) rotate(calc(var(--angle)*-1)) scale(1.38)!important;
+  z-index:100!important;filter:brightness(1.12) saturate(1.08)!important;
+  box-shadow:0 28px 65px rgba(0,0,0,.72)!important;
+  outline:2px solid #e6a18b!important;outline-offset:5px
+}
+@media(max-width:700px){.wheel-photo:hover,.wheel-photo:focus-visible{transform:rotate(var(--angle)) translateY(calc(var(--orbit)*-1)) rotate(calc(var(--angle)*-1)) scale(1.22)!important}}
