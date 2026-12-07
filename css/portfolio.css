@@ -399,27 +399,21 @@ body.viewer-open{overflow:hidden}
 @media(max-width:700px){.image-viewer img{max-width:88vw;max-height:72vh}.wheel-photo:hover,.wheel-photo:focus-visible{transform:rotate(var(--angle)) translateY(calc(var(--orbit)*-1)) rotate(calc(var(--angle)*-1)) scale(1.12)}}
 
 
-/* User-requested dramatic 500% photo hover enlargement. */
-.photo-wheel-track{z-index:3}
-.photo-wheel-center{z-index:2}
-.wheel-photo{
-  transform-origin:center center;
-  transition:transform .38s cubic-bezier(.2,.8,.2,1),filter .25s,box-shadow .25s,border-color .25s!important;
-}
+/* Image cards stay in place on hover. Enlargement is click-only in the viewer. */
 .wheel-photo:hover,.wheel-photo:focus-visible{
-  transform:rotate(var(--angle)) translateY(calc(var(--orbit)*-1)) rotate(calc(var(--angle)*-1)) scale(5)!important;
-  z-index:1000!important;
-  filter:brightness(1.12) saturate(1.08)!important;
-  box-shadow:0 32px 85px rgba(0,0,0,.78)!important;
-  outline:3px solid #e6a18b!important;
-  outline-offset:6px;
+  transform:rotate(var(--angle)) translateY(calc(var(--orbit)*-1)) rotate(calc(var(--angle)*-1))!important;
+  z-index:4!important;
+  filter:none!important;
+  box-shadow:0 18px 45px rgba(0,0,0,.42)!important;
+  outline:2px solid #e6a18b!important;
+  outline-offset:3px;
 }
-@media(max-width:700px){
-  .wheel-photo:hover,.wheel-photo:focus-visible{
-    transform:rotate(var(--angle)) translateY(calc(var(--orbit)*-1)) rotate(calc(var(--angle)*-1)) scale(5)!important;
-  }
-}
-
+.wheel-photo:hover img,.wheel-photo:focus-visible img{transform:none!important}
+.gallery-shot:hover img,.gallery-shot:focus-visible img{transform:none!important}
+.gallery-awards .gallery-shot:hover img,.gallery-awards .gallery-shot:focus-visible img{transform:none!important}
+.image-viewer{overflow:auto}
+.image-viewer img{transition:transform .28s ease;transform-origin:center center;cursor:zoom-in}
+.image-viewer img.zoomed{transform:scale(2);cursor:zoom-out;max-width:none;max-height:none}
 
 /* Static gallery composition: the arrangement is intentionally fixed in place. */
 .photo-wheel-track{transform:none!important;animation:none!important;cursor:default!important}
