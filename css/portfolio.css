@@ -422,6 +422,6 @@ body.viewer-open{overflow:hidden}
 .wheel-photo{cursor:zoom-in!important}
 
 
-/* Give the header profile photo a clearer presence. */
-.brand-photo{width:60px;height:60px}
+/* Match the secondary-page header portrait size. */
+.brand-photo{width:64px;height:64px}
 @media(max-width:700px){.brand-photo{width:52px;height:52px}}
