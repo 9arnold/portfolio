@@ -269,6 +269,7 @@ body.viewer-open{overflow:hidden}
 .achievement-wheel-center small{font-size:.48rem;letter-spacing:.13em;color:#d4d8d5}
 .achievement-wheel-photo{position:absolute;left:50%;top:50%;width:clamp(68px,9vw,110px);height:clamp(90px,12vw,145px);margin-left:calc(clamp(68px,9vw,110px)/-2);margin-top:calc(clamp(90px,12vw,145px)/-2);padding:3px;border:1px solid #e7dfd1;border-radius:6px;background:#f8f5ed;box-shadow:0 12px 30px rgba(23,43,58,.22);cursor:zoom-in;transform:rotate(var(--angle)) translateY(calc(var(--orbit)*-1)) rotate(calc(var(--angle)*-1));transition:transform .3s ease,box-shadow .3s ease;z-index:1}
 .achievement-wheel-photo img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+.achievement-wheel-photo.is-document img{object-fit:contain;background:#f8f5ed;padding:4px}
 .achievement-wheel-photo:nth-child(even){width:clamp(52px,7vw,82px);height:clamp(70px,9vw,108px);margin-left:calc(clamp(52px,7vw,82px)/-2);margin-top:calc(clamp(70px,9vw,108px)/-2)}
 .achievement-wheel-photo:hover,.achievement-wheel-photo:focus-visible{box-shadow:0 24px 55px rgba(23,43,58,.4);outline:2px solid #c66d55;outline-offset:4px}
 .achievement-wheel-caption{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:22px;text-align:center}
