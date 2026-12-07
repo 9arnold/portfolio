@@ -225,3 +225,5 @@ body.viewer-open{overflow:hidden}
  .gallery-awards .gallery-shot{min-height:175px;padding:8px}
  .gallery-awards .gallery-shot-caption strong{font-size:.67rem}
 }
+
+.gallery-awards .gallery-shot:nth-child(5){display:block}
