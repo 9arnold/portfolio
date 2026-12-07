@@ -285,3 +285,7 @@ body.viewer-open{overflow:hidden}
 .image-viewer{overflow:auto}
 .image-viewer img{transition:transform .28s ease;transform-origin:center center;cursor:zoom-in}
 .image-viewer img.zoomed{transform:scale(2);cursor:zoom-out;max-width:none;max-height:none}
+
+/* Give the header profile photo a clearer presence. */
+.brand-photo{width:60px;height:60px}
+@media(max-width:700px){.brand-photo{width:52px;height:52px}}
