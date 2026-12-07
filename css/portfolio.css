@@ -135,3 +135,26 @@ body.rally-ready .rally-cursor{opacity:1}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.rally-cursor{display:none!important}}
 
 body.viewer-open{overflow:hidden}
+
+
+/* Compact recognition rail — an extension of the hero, not another card section */
+.honours-rail{position:relative;z-index:3;background:#e9e3d7;border-top:1px solid rgba(23,43,58,.12);border-bottom:1px solid rgba(23,43,58,.14)}
+.honours-rail-inner{display:grid;grid-template-columns:1.05fr 1fr 1.18fr 1.2fr auto;align-items:center;gap:0;min-height:116px}
+.honours-rail-label{padding:18px 22px 18px 0}
+.honours-rail-label .kicker{display:block;font-size:.65rem}
+.honours-rail-caption{display:block;margin-top:5px;color:#6a7477;font-size:.72rem}
+.honour-link{position:relative;display:flex;align-items:center;gap:12px;min-height:70px;padding:12px 16px;border-left:1px solid rgba(23,43,58,.16);transition:background .25s,transform .25s}
+.honour-link:hover,.honour-link:focus-visible{background:rgba(255,250,240,.7);transform:translateY(-3px);outline:none}
+.honour-number{align-self:flex-start;color:#b84b35;font:500 .68rem 'DM Mono',monospace}
+.honour-copy{display:flex;flex-direction:column;gap:3px}
+.honour-copy strong{font:700 .94rem 'Playfair Display',serif;color:var(--ink)}
+.honour-copy small{font:500 .63rem 'DM Mono',monospace;letter-spacing:.04em;color:#68747b}
+.honour-arrow{margin-left:auto;color:var(--accent);opacity:0;transform:translate(-4px,4px);transition:opacity .2s,transform .2s}
+.honour-link:hover .honour-arrow,.honour-link:focus-visible .honour-arrow{opacity:1;transform:translate(0,0)}
+.honour-all{padding:12px 0 12px 16px;color:var(--accent);font:500 .67rem 'DM Mono',monospace;white-space:nowrap}
+.honour-all span{display:inline-block;transition:transform .2s}
+.honour-all:hover span{transform:translate(4px,-4px)}
+@media(max-width:1050px){.honours-rail-inner{grid-template-columns:1fr 1fr 1fr;gap:0;padding-top:8px;padding-bottom:8px}.honours-rail-label{grid-column:1/-1;padding:10px 0}.honour-link{border-left:0;border-top:1px solid rgba(23,43,58,.16);padding:14px 10px}.honour-all{grid-column:1/-1;text-align:right;padding:10px 0}}
+@media(max-width:700px){.honours-rail-inner{grid-template-columns:1fr 1fr}.honour-link{min-height:68px;padding:10px 5px;gap:8px}.honour-link-featured{border-right:1px solid rgba(23,43,58,.16)}.honour-copy strong{font-size:.83rem}.honour-copy small{font-size:.57rem}.honour-all{grid-column:1/-1}.honours-rail-caption{font-size:.68rem}}
+@media(max-width:420px){.honours-rail-inner{grid-template-columns:1fr}.honour-link{border-right:0;border-left:0}.honour-link-featured{border-right:0}.honour-all{text-align:left}}
+@media(prefers-reduced-motion:reduce){.honour-link{transition:none}}
