@@ -10,6 +10,7 @@
     activeImage = (index + galleryLinks.length) % galleryLinks.length;
     const link = galleryLinks[activeImage];
     viewerImage.src = link.dataset.image;
+    viewerImage.classList.remove('zoomed');
     viewerImage.alt = link.querySelector('img')?.alt || 'Portfolio photograph';
     viewer.querySelector('.image-viewer-title').textContent = viewerImage.alt;
     viewer.querySelector('.image-viewer-count').textContent = String(activeImage + 1).padStart(2,'0') + ' / ' + String(galleryLinks.length).padStart(2,'0');
@@ -81,7 +82,7 @@
     const showWheelImage = index => {
       if(!viewer || !viewerImage)return;
       const i=norm(index), photo=photos[i];
-      viewerImage.src=photo.src;viewerImage.alt=photo.title;
+      viewerImage.src=photo.src;viewerImage.alt=photo.title;viewerImage.classList.remove('zoomed');
       viewer.querySelector('.image-viewer-title').textContent=photo.title;
       activeImage=i;
       viewer.querySelector('.image-viewer-count').textContent=String(i+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
