@@ -89,15 +89,16 @@
     photos.forEach((photo,index)=>{
       const button=document.createElement('button');
       button.type='button';button.className='wheel-photo'+(photo.kind==='document'?' is-document':'');
-      button.setAttribute('aria-label','View '+photo.title);
+      button.setAttribute('aria-label','View '+photo.title);button.dataset.frame=String(index+1).padStart(2,'0');
       const image=document.createElement('img');image.src=photo.src;image.alt=photo.title;image.loading='lazy';image.decoding='async';
       image.addEventListener('error',()=>{button.hidden=true;});
       button.appendChild(image);button.addEventListener('click',()=>showWheelImage(index));
       wheelTrack.appendChild(button);
     });
     const updateRadius=()=>{
-      const radius=Math.max(112,Math.min(wheel.clientWidth*.39,258));
+      const baseRadius=Math.max(112,Math.min(wheel.clientWidth*.39,285));
       wheelTrack.querySelectorAll('.wheel-photo').forEach((button,index)=>{
+        const radius=baseRadius*(index%2===0?1:.79);
         button.style.setProperty('--angle',(index*step)+'deg');
         button.style.setProperty('--orbit',radius+'px');
       });
