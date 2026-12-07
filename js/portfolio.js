@@ -24,6 +24,7 @@
   };
   galleryLinks.forEach((link,index) => link.addEventListener('click',event => {
     event.preventDefault();
+    wheelNavigate = null;
     showImage(index);
     viewer.classList.add('open');
     viewer.setAttribute('aria-hidden','false');
@@ -81,6 +82,7 @@
     const norm = value => ((value % total) + total) % total;
     const showWheelImage = index => {
       if(!viewer || !viewerImage)return;
+      wheelNavigate = showWheelImage;
       const i=norm(index), photo=photos[i];
       viewerImage.src=photo.src;viewerImage.alt=photo.title;viewerImage.classList.remove('zoomed');
       viewer.querySelector('.image-viewer-title').textContent=photo.title;
@@ -157,6 +159,7 @@
     const count=achievementPhotos.length, step=360/count;
     const showAchievementImage = index => {
       if(!viewer || !viewerImage) return;
+      wheelNavigate = showAchievementImage;
       const i=((index % count) + count) % count;
       const photo=achievementPhotos[i];
       viewerImage.src=photo.src;viewerImage.alt=photo.title;viewerImage.classList.remove('zoomed');
