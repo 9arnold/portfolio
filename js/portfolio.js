@@ -4,12 +4,14 @@
   const viewerImage = viewer && viewer.querySelector('img');
   const galleryLinks = Array.from(document.querySelectorAll('.gallery-open, .gallery-shot'));
   let activeImage = 0;
+  let wheelNavigate = null;
   const showImage = index => {
     if (!viewer || !viewerImage || !galleryLinks.length) return;
     activeImage = (index + galleryLinks.length) % galleryLinks.length;
     const link = galleryLinks[activeImage];
     viewerImage.src = link.dataset.image;
     viewerImage.alt = link.querySelector('img')?.alt || 'Portfolio photograph';
+    viewer.querySelector('.image-viewer-title').textContent = viewerImage.alt;
     viewer.querySelector('.image-viewer-count').textContent = String(activeImage + 1).padStart(2,'0') + ' / ' + String(galleryLinks.length).padStart(2,'0');
   };
   const closeViewer = () => {
@@ -34,8 +36,8 @@
     document.addEventListener('keydown',event=>{
       if(!viewer.classList.contains('open'))return;
       if(event.key==='Escape')closeViewer();
-      if(event.key==='ArrowLeft')showImage(activeImage-1);
-      if(event.key==='ArrowRight')showImage(activeImage+1);
+      if(event.key==='ArrowLeft'){if(wheelNavigate)wheelNavigate(activeImage-1);else showImage(activeImage-1);}
+      if(event.key==='ArrowRight'){if(wheelNavigate)wheelNavigate(activeImage+1);else showImage(activeImage+1);}
     });
   }
 
@@ -82,10 +84,12 @@
       if(!viewer || !viewerImage)return;
       const i=norm(index), photo=photos[i];
       viewerImage.src=photo.src;viewerImage.alt=photo.title;
+      viewer.querySelector('.image-viewer-title').textContent=photo.title;
       activeImage=i;
       viewer.querySelector('.image-viewer-count').textContent=String(i+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
       viewer.classList.add('open');viewer.setAttribute('aria-hidden','false');document.body.classList.add('viewer-open');
     };
+    wheelNavigate = showWheelImage;
     photos.forEach((photo,index)=>{
       const button=document.createElement('button');
       button.type='button';button.className='wheel-photo'+(photo.kind==='document'?' is-document':'');
@@ -96,9 +100,9 @@
       wheelTrack.appendChild(button);
     });
     const updateRadius=()=>{
-      const baseRadius=Math.max(112,Math.min(wheel.clientWidth*.39,285));
+      const baseRadius=Math.max(145,Math.min(wheel.clientWidth*.405,330));
       wheelTrack.querySelectorAll('.wheel-photo').forEach((button,index)=>{
-        const radius=baseRadius*(index%2===0?1:.79);
+        const radius=baseRadius*(index%2===0?1:.68);
         button.style.setProperty('--angle',(index*step)+'deg');
         button.style.setProperty('--orbit',radius+'px');
       });
