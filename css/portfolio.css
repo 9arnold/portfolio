@@ -429,3 +429,7 @@ body.viewer-open{overflow:hidden}
 .wheel-photo:hover,.wheel-photo:focus-visible{
   transform:rotate(var(--angle)) translateY(calc(var(--orbit)*-1)) rotate(calc(var(--angle)*-1)) scale(5)!important;
 }
+
+/* Give the header profile photo a clearer presence. */
+.brand-photo{width:60px;height:60px}
+@media(max-width:700px){.brand-photo{width:52px;height:52px}}
