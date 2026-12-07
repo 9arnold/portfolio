@@ -143,8 +143,8 @@ body.viewer-open{overflow:hidden}
 .achievement-columns>.section{min-width:0;padding:36px 0 58px}
 .achievement-columns>.section>h2{min-height:2.2em;margin-bottom:20px}
 .achievement-columns>.section:first-child{position:relative}
-.achievement-columns>.section:first-child:before{content:"";position:absolute;left:27px;top:112px;bottom:40px;width:1px;background:linear-gradient(var(--sand),rgba(23,43,58,.08))}
-.achievement-columns .medal-grid{display:block}
+.achievement-columns .medal-grid{position:relative;display:block}
+.achievement-columns .medal-grid:before{content:"";position:absolute;z-index:0;left:27px;top:0;bottom:0;width:1px;background:linear-gradient(var(--sand),rgba(23,43,58,.08))}
 .achievement-columns .medal-card{position:relative;min-height:0;margin:0;padding:19px 12px 20px 102px;background:transparent;border:0;border-top:1px solid var(--line);box-shadow:none}
 .achievement-columns .medal-card:last-child{border-bottom:1px solid var(--line)}
 .achievement-columns .medal-card:hover{transform:translateX(5px);box-shadow:none;background:rgba(255,255,255,.35);border-color:rgba(201,75,50,.25)}
@@ -173,3 +173,14 @@ body.viewer-open{overflow:hidden}
 .achievement-columns .work-award-card>.link{margin-top:10px;font-size:.72rem}
 @media(max-width:900px){.achievement-columns{grid-template-columns:1fr;gap:0}.achievement-columns>.section{padding:28px 0 38px}.achievement-columns>.section>h2{min-height:0}.achievement-columns>.section:first-child:before{bottom:25px}}
 @media(max-width:700px){.achievement-columns .medal-card{padding:17px 8px 18px 82px}.achievement-columns .medal-seal{width:46px;height:46px;left:0;top:19px;font-size:.5rem}.achievement-columns .medal-card h3,.achievement-columns .work-award-card h3{font-size:1.14rem}.achievement-columns .work-award-card{padding:17px 8px 22px 12px}.achievement-columns .work-award-issuer{max-width:58%;line-height:1.5}.achievement-columns .work-award-index{right:8px}}
+
+
+/* Award seals echo the athlete medals without competing with the content */
+.achievement-columns .work-award-card{padding-left:86px}
+.work-award-seal{position:absolute;left:16px;top:22px;width:50px;height:50px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 30% 25%,#f8e7a9,#c99132 75%);color:#563e12;font:700 1.3rem 'Playfair Display',serif;box-shadow:inset 0 0 0 4px rgba(255,255,255,.32),0 4px 10px rgba(23,43,58,.12)}
+.achievement-columns .work-award-card.work-award-featured .work-award-seal{background:radial-gradient(circle at 30% 25%,#f8e7a9,#c99132 75%)}
+.achievement-columns .medal-grid{isolation:isolate}
+.achievement-columns .medal-grid:before{pointer-events:none}
+.achievement-columns .medal-card{z-index:1}
+.achievement-columns .medal-seal{z-index:2}
+@media(max-width:700px){.achievement-columns .work-award-card{padding-left:72px}.work-award-seal{left:10px;top:20px;width:44px;height:44px;font-size:1.1rem}}
