@@ -366,3 +366,33 @@ body.viewer-open{overflow:hidden}
  .photo-wheel-center{width:34%;height:34%}
  .image-viewer-title{bottom:52px;font-size:.9rem}
 }
+
+
+/* Quiet, editorial athlete card — no trophy-count billboard. */
+.sport-highlight-card{min-height:480px;padding:clamp(34px,5vw,64px);background:radial-gradient(circle at 76% 24%,rgba(230,161,139,.16),transparent 30%),linear-gradient(145deg,#29495b,#0d1e2a 72%)}
+.sport-highlight-graphic{position:relative;width:190px;height:150px;margin:24px 0 30px}
+.sport-highlight-graphic:before,.sport-highlight-graphic:after{content:"";position:absolute;border:1px solid rgba(230,161,139,.65);border-radius:50%;transform:rotate(-25deg)}
+.sport-highlight-graphic:before{width:170px;height:78px;left:0;top:30px}
+.sport-highlight-graphic:after{width:130px;height:58px;left:20px;top:40px;border-color:rgba(242,238,229,.35);transform:rotate(28deg)}
+.sport-highlight-graphic span{position:absolute;width:18px;height:18px;border-radius:50%;background:#e6a18b;left:87px;top:58px;box-shadow:0 0 0 9px rgba(230,161,139,.13),0 0 28px rgba(230,161,139,.5)}
+.sport-highlight-graphic i{position:absolute;width:1px;height:100px;left:95px;top:10px;background:linear-gradient(transparent,rgba(242,238,229,.55),transparent);transform:rotate(45deg)}
+.sport-highlight-graphic b{position:absolute;width:1px;height:120px;left:95px;top:0;background:linear-gradient(transparent,rgba(230,161,139,.55),transparent);transform:rotate(-45deg)}
+.sport-highlight-card h3{font:600 clamp(2rem,3.7vw,3.2rem)/1.05 'Playfair Display',serif;color:#f2eee5;letter-spacing:-.04em;margin:0}
+.sport-highlight-card h3 em{color:#e6a18b;font-weight:500}
+.sport-highlight-card>p{font-size:.96rem;color:#c2c8c7;margin:18px 0 0}
+.sport-highlight-card .sport-highlight-rule{margin:28px 0 18px}
+.sport-highlight-signature{margin-top:auto;padding-top:30px;font-size:.55rem}
+.sport-highlight-card:before,.sport-highlight-card:after{opacity:.55}
+
+/* Make hover enlargement smooth and make the selected image reliably open in-page. */
+.wheel-photo{transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .25s,box-shadow .25s,border-color .25s;will-change:transform;z-index:1}
+.wheel-photo:hover,.wheel-photo:focus-visible{z-index:40;transform:rotate(var(--angle)) translateY(calc(var(--orbit)*-1)) rotate(calc(var(--angle)*-1)) scale(1.22);filter:brightness(1.08);box-shadow:0 24px 55px rgba(0,0,0,.62);outline:2px solid #e6a18b;outline-offset:4px}
+.wheel-photo[aria-current="true"]{z-index:3;border-color:#e6a18b;box-shadow:0 0 0 2px rgba(230,161,139,.24),0 16px 42px rgba(0,0,0,.48)}
+.image-viewer{z-index:9999;cursor:zoom-out;background:rgba(5,14,21,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.image-viewer img{display:block;max-width:min(82vw,1180px);max-height:78vh;width:auto;height:auto;object-fit:contain;border:7px solid rgba(242,238,229,.95);border-radius:5px;background:#f2eee5;box-shadow:0 28px 100px rgba(0,0,0,.6);cursor:default}
+.image-viewer.open{display:flex;pointer-events:auto}
+.image-viewer button{z-index:2;border:1px solid rgba(242,238,229,.3);border-radius:50%;background:rgba(242,238,229,.14);transition:background .2s,transform .2s}
+.image-viewer button:hover{background:#e6a18b;color:#102330;transform:scale(1.08)}
+.image-viewer-close{position:fixed}
+.image-viewer-title{bottom:52px;font-size:1rem;letter-spacing:.02em}
+@media(max-width:700px){.image-viewer img{max-width:88vw;max-height:72vh}.wheel-photo:hover,.wheel-photo:focus-visible{transform:rotate(var(--angle)) translateY(calc(var(--orbit)*-1)) rotate(calc(var(--angle)*-1)) scale(1.12)}}
