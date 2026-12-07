@@ -126,7 +126,8 @@
     const rotateBy=direction=>{pauseUntil=Date.now()+6500;rotation-=step*direction;render();};
     document.getElementById('wheel-prev').addEventListener('click',()=>rotateBy(-1));
     document.getElementById('wheel-next').addEventListener('click',()=>rotateBy(1));
-    wheel.addEventListener('mouseenter',()=>{pauseUntil=Date.now()+1200;});
+    wheel.addEventListener('mouseenter',()=>{pauseUntil=Number.POSITIVE_INFINITY;});
+    wheel.addEventListener('mouseleave',()=>{pauseUntil=Date.now()+900;});
     wheel.addEventListener('focusin',()=>{pauseUntil=Date.now()+3000;});
     wheel.addEventListener('pointerdown',event=>{
       if(event.pointerType==='mouse'&&event.button!==0)return;
