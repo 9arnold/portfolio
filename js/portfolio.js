@@ -110,7 +110,8 @@
       if(index>=0)showWheelImage(index);
     });
     const updateRadius=()=>{
-      const baseRadius=Math.max(145,Math.min(wheel.clientWidth*.405,330));
+      const compact=wheel.clientWidth<560;
+       const baseRadius=Math.max(compact?108:145,Math.min(wheel.clientWidth*(compact?.37:.405),compact?210:330));
       wheelTrack.querySelectorAll('.wheel-photo').forEach((button,index)=>{
         const radius=baseRadius*(index%2===0?1:.68);
         button.style.setProperty('--angle',(index*step)+'deg');
@@ -176,7 +177,8 @@
       img.addEventListener('error',()=>button.hidden=true);button.appendChild(img);achievementTrack.appendChild(button);
     });
     const arrange=()=>{
-      const radius=Math.min(achievementWheel.clientWidth*.40,300);
+      const compact=achievementWheel.clientWidth<560;
+       const radius=Math.min(achievementWheel.clientWidth*(compact?.37:.40),compact?205:300);
       achievementTrack.querySelectorAll('.achievement-wheel-photo').forEach((button,index)=>{
         button.style.setProperty('--angle',(index*step)+'deg');
         button.style.setProperty('--orbit',(radius*(index%2===0?1:.68))+'px');
