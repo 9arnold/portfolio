@@ -206,7 +206,7 @@ body.viewer-open{overflow:hidden}
 .gallery-shot:nth-child(4){grid-column:3;grid-row:2}
 .gallery-shot:nth-child(5){display:none}
 .gallery-shot img{width:100%;height:100%;object-fit:cover;transition:transform .75s cubic-bezier(.2,.7,.2,1),filter .5s;filter:saturate(.88)}
-.gallery-shot:hover img{transform:scale(1.045);filter:saturate(1.08)}
+.gallery-shot:hover img{filter:saturate(1.08)}
 .gallery-shot:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(9,20,28,.78));pointer-events:none}
 .gallery-shot-caption{position:absolute;z-index:1;left:17px;right:17px;bottom:16px;display:flex;align-items:center;gap:10px;color:#fff}
 .gallery-shot-caption small{font:500 .62rem 'DM Mono',monospace;color:#f0c39a;letter-spacing:.12em}
@@ -269,7 +269,7 @@ body.viewer-open{overflow:hidden}
 .achievement-wheel-photo{position:absolute;left:50%;top:50%;width:clamp(68px,9vw,110px);height:clamp(90px,12vw,145px);margin-left:calc(clamp(68px,9vw,110px)/-2);margin-top:calc(clamp(90px,12vw,145px)/-2);padding:3px;border:1px solid #e7dfd1;border-radius:6px;background:#f8f5ed;box-shadow:0 12px 30px rgba(23,43,58,.22);cursor:zoom-in;transform:rotate(var(--angle)) translateY(calc(var(--orbit)*-1)) rotate(calc(var(--angle)*-1));transition:transform .3s ease,box-shadow .3s ease;z-index:1}
 .achievement-wheel-photo img{width:100%;height:100%;object-fit:cover;border-radius:3px}
 .achievement-wheel-photo:nth-child(even){width:clamp(52px,7vw,82px);height:clamp(70px,9vw,108px);margin-left:calc(clamp(52px,7vw,82px)/-2);margin-top:calc(clamp(70px,9vw,108px)/-2)}
-.achievement-wheel-photo:hover,.achievement-wheel-photo:focus-visible{z-index:100;transform:rotate(var(--angle)) translateY(calc(var(--orbit)*-1)) rotate(calc(var(--angle)*-1)) scale(1.2);box-shadow:0 24px 55px rgba(23,43,58,.4);outline:2px solid #c66d55;outline-offset:4px}
+.achievement-wheel-photo:hover,.achievement-wheel-photo:focus-visible{box-shadow:0 24px 55px rgba(23,43,58,.4);outline:2px solid #c66d55;outline-offset:4px}
 .achievement-wheel-caption{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:22px;text-align:center}
 .achievement-wheel-caption strong{font:600 1.35rem 'Playfair Display',Georgia,serif}
 .achievement-wheel-caption span{font-size:.78rem;color:var(--muted)}
@@ -283,4 +283,4 @@ body.viewer-open{overflow:hidden}
 /* Click the enlarged certificate/photo once more to toggle a 3× detail zoom. */
 .image-viewer{overflow:auto}
 .image-viewer img{transition:transform .28s ease;transform-origin:center center;cursor:zoom-in}
-.image-viewer img.zoomed{transform:scale(3);cursor:zoom-out;max-width:none;max-height:none}
+.image-viewer img.zoomed{transform:scale(2);cursor:zoom-out;max-width:none;max-height:none}
