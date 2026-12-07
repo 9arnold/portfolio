@@ -148,11 +148,11 @@
       {src:'images/20.jpg',title:'On the podium',category:'Table tennis'},
       {src:'images/21.jpg',title:'The reward',category:'Table tennis'},
       {src:'images/22.jpg',title:'State ranking · 2024',category:'Table tennis'},
-      {src:'images/ApplauseAward.jpg',title:'Applause Award · 2022',category:'Work recognition'},
-      {src:'images/ApplauseAward2.jpg',title:'Applause Award · 2023',category:'Work recognition'},
-      {src:'images/Code Wizard Award.jpg',title:'Code Wizard · 2023',category:'Work recognition'},
-      {src:'images/I’ll Be There For You.jpg',title:'I’ll Be There For You · 2025',category:'Work recognition'},
-      {src:'images/stackOverflow.jpg',title:'Top 400 · 2024',category:'Developer community'}
+      {src:'images/ApplauseAward.jpg',title:'Applause Award · 2022',category:'Work recognition',kind:'document'},
+      {src:'images/ApplauseAward2.jpg',title:'Applause Award · 2023',category:'Work recognition',kind:'document'},
+      {src:'images/Code Wizard Award.jpg',title:'Code Wizard · 2023',category:'Work recognition',kind:'document'},
+      {src:'images/I’ll Be There For You.jpg',title:'I’ll Be There For You · 2025',category:'Work recognition',kind:'document'},
+      {src:'images/stackOverflow.jpg',title:'Top 400 · 2024',category:'Developer community',kind:'document'}
     ];
     const count=achievementPhotos.length, step=360/count;
     const showAchievementImage = index => {
@@ -167,7 +167,7 @@
     };
     wheelNavigate = showAchievementImage;
     achievementPhotos.forEach((photo,index)=>{
-      const button=document.createElement('button');button.type='button';button.className='achievement-wheel-photo';
+      const button=document.createElement('button');button.type='button';button.className='achievement-wheel-photo'+(photo.kind==='document'?' is-document':'');
       button.setAttribute('aria-label','View '+photo.title);button.dataset.index=index;
       const img=document.createElement('img');img.src=photo.src;img.alt=photo.title;img.loading='lazy';
       img.addEventListener('error',()=>button.hidden=true);button.appendChild(img);achievementTrack.appendChild(button);
