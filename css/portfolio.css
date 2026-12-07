@@ -245,7 +245,7 @@ body.viewer-open{overflow:hidden}
 .wheel-photo{position:absolute;left:50%;top:50%;width:clamp(84px,12vw,142px);height:clamp(110px,15vw,174px);margin-left:calc(clamp(84px,12vw,142px)/-2);margin-top:calc(clamp(110px,15vw,174px)/-2);border:3px solid rgba(242,238,229,.9);padding:0;background:#e7dfd1;box-shadow:0 12px 35px rgba(0,0,0,.35);overflow:hidden;border-radius:4px;transform:rotate(var(--angle)) translateY(calc(var(--orbit)*-1)) rotate(calc(var(--angle)*-1));transform-origin:center;cursor:pointer;transition:filter .25s,box-shadow .25s,border-color .25s}
 .wheel-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .wheel-photo:hover,.wheel-photo:focus-visible{z-index:4;border-color:#e6a18b;box-shadow:0 18px 45px rgba(0,0,0,.55);outline:2px solid #e6a18b;outline-offset:3px}
-.wheel-photo:hover img{transform:scale(1.08)}
+.wheel-photo:hover img{transform:none}
 .wheel-photo.is-document img{object-fit:contain;background:#f8f5ed;padding:5px}
 .photo-wheel-center{position:absolute;z-index:2;left:50%;top:50%;width:38%;height:38%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 25%,#2a4658,#0e1e2a 70%);border:1px solid rgba(242,238,229,.28);box-shadow:0 0 0 12px rgba(242,238,229,.025),0 18px 55px rgba(0,0,0,.3);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px}
 .wheel-overline,.photo-wheel-center small,.wheel-caption-kicker{font:500 .6rem 'DM Mono',monospace;letter-spacing:.17em;color:#e6a18b}
@@ -307,7 +307,7 @@ body.viewer-open{overflow:hidden}
 .wheel-photo{width:clamp(100px,13vw,158px);height:clamp(132px,17vw,205px);margin-left:calc(clamp(100px,13vw,158px)/-2);margin-top:calc(clamp(132px,17vw,205px)/-2);border:4px solid #f4eee3;border-radius:9px;padding:0;box-shadow:0 18px 45px rgba(0,0,0,.42);transition:filter .25s,box-shadow .25s,border-color .25s}
 .wheel-photo:nth-child(3n){border-color:#e6a18b}
 .wheel-photo:after{content:attr(data-frame);position:absolute;left:7px;top:7px;padding:3px 6px;background:rgba(13,28,39,.78);color:#fff;font:500 .52rem 'DM Mono',monospace;letter-spacing:.1em;border-radius:3px}
-.wheel-photo:hover,.wheel-photo:focus-visible{z-index:8;transform:scale(1.08) rotate(var(--angle)) translateY(calc(var(--orbit)*-1)) rotate(calc(var(--angle)*-1));}
+.wheel-photo:hover,.wheel-photo:focus-visible{z-index:4}
 .photo-wheel-center{width:35%;height:35%;background:radial-gradient(circle at 35% 20%,#3b5b6c,#101f2a 72%);border:1px solid rgba(230,161,139,.55);box-shadow:0 0 0 8px rgba(230,161,139,.07),0 0 0 18px rgba(242,238,229,.025),0 24px 70px rgba(0,0,0,.48);overflow:hidden}
 .photo-wheel-center:before{content:"";position:absolute;inset:10px;border:1px dashed rgba(242,238,229,.17);border-radius:50%;pointer-events:none}
 .photo-wheel-center strong{font-size:clamp(1.35rem,3.2vw,2.65rem);letter-spacing:-.04em}
@@ -387,7 +387,7 @@ body.viewer-open{overflow:hidden}
 
 /* Make hover enlargement smooth and make the selected image reliably open in-page. */
 .wheel-photo{transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .25s,box-shadow .25s,border-color .25s;will-change:transform;z-index:1}
-.wheel-photo:hover,.wheel-photo:focus-visible{z-index:40;transform:rotate(var(--angle)) translateY(calc(var(--orbit)*-1)) rotate(calc(var(--angle)*-1)) scale(1.22);filter:brightness(1.08);box-shadow:0 24px 55px rgba(0,0,0,.62);outline:2px solid #e6a18b;outline-offset:4px}
+.wheel-photo:hover,.wheel-photo:focus-visible{z-index:4;filter:none}
 .wheel-photo[aria-current="true"]{z-index:3;border-color:#e6a18b;box-shadow:0 0 0 2px rgba(230,161,139,.24),0 16px 42px rgba(0,0,0,.48)}
 .image-viewer{z-index:9999;cursor:zoom-out;background:rgba(5,14,21,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .image-viewer img{display:block;max-width:min(82vw,1180px);max-height:78vh;width:auto;height:auto;object-fit:contain;border:7px solid rgba(242,238,229,.95);border-radius:5px;background:#f2eee5;box-shadow:0 28px 100px rgba(0,0,0,.6);cursor:default}
@@ -396,7 +396,7 @@ body.viewer-open{overflow:hidden}
 .image-viewer button:hover{background:#e6a18b;color:#102330;transform:scale(1.08)}
 .image-viewer-close{position:fixed}
 .image-viewer-title{bottom:52px;font-size:1rem;letter-spacing:.02em}
-@media(max-width:700px){.image-viewer img{max-width:88vw;max-height:72vh}.wheel-photo:hover,.wheel-photo:focus-visible{transform:rotate(var(--angle)) translateY(calc(var(--orbit)*-1)) rotate(calc(var(--angle)*-1)) scale(1.12)}}
+@media(max-width:700px){.image-viewer img{max-width:88vw;max-height:72vh}}
 
 
 /* Image cards stay in place on hover. Enlargement is click-only in the viewer. */
